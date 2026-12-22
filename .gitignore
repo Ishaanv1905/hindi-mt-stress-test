@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Translation caches, downloaded data and model weights (never committed)
+.cache/
+/data/
+/models/
+*.safetensors
+*.bin
+*.pt
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
