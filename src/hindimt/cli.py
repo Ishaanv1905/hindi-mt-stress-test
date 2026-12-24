@@ -65,7 +65,10 @@ def cmd_validate(args: argparse.Namespace) -> int:
     cases = load_cases(args.paths)
     counts = {c: sum(case.category == c for case in cases) for c in CATEGORIES}
     pairs = {case.pair for case in cases if case.pair}
+    examples = sum(bool(case.example) for case in cases)
+    counters = sum(len(case.counter) for case in cases)
     print(f"{len(cases)} cases OK ({len(pairs)} minimal pairs)")
+    print(f"self-test: {examples} examples pass, {counters} counter-examples caught")
     for category, n in counts.items():
         if n:
             print(f"  {category:<12} {n}")

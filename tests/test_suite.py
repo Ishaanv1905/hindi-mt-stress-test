@@ -130,3 +130,46 @@ def test_build_results_is_json_serialisable(cases_dir):
 def test_run_suite_rejects_bad_batch_size(cases_dir):
     with pytest.raises(ValueError):
         run_suite(EchoTranslator(), load_cases([cases_dir]), batch_size=0)
+
+
+def test_example_and_counter_are_loaded(tmp_path):
+    write_yaml(
+        tmp_path,
+        "gender.yaml",
+        """
+        - id: a
+          category: gender
+          source: "She will come."
+          expect: ["{FUT_F}"]
+          example: "वह आएगी।"
+          counter: ["वह आएगा।"]
+        """,
+    )
+    (case,) = load_cases([tmp_path])
+    assert case.example == "वह आएगी।"
+    assert case.counter == ("वह आएगा।",)
+
+
+@pytest.mark.parametrize(
+    ("fields", "message"),
+    [
+        ('example: "वह आएगा।"', "example fails its own checks: expect:{FUT_F}"),
+        ('counter: ["वह आएगी।"]', "counter-example passes every check"),
+        ("counter: 'वह आएगा।'", "'counter' must be a list"),
+    ],
+)
+def test_self_test_catches_broken_cases(tmp_path, fields, message):
+    write_yaml(
+        tmp_path,
+        "gender.yaml",
+        f"""
+        - id: a
+          category: gender
+          source: "She will come."
+          expect: ["{{FUT_F}}"]
+          {fields}
+        """,
+    )
+    with pytest.raises(SuiteError) as info:
+        load_cases([tmp_path])
+    assert any(message in error for error in info.value.errors), info.value.errors

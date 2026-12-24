@@ -10,6 +10,11 @@ A case file is a YAML list of mappings::
       forbid: ["{FUT_M}"]  # no pattern may match
       skip: []             # generic checks to skip for this case
       note: "Feminine future: आएगी/आएंगी."
+      example: "डॉक्टर ने कहा कि वह कल आएंगी।"   # a correct translation: must pass
+      counter: ["डॉक्टर ने कहा कि वह कल आएंगे।"]  # wrong translations: each must fail
+
+``example`` and ``counter`` make every case test itself: loading fails if the example does not
+pass the case's checks or a counter-example passes them, which catches broken regexes early.
 """
 
 from __future__ import annotations
@@ -50,7 +55,7 @@ CATEGORIES = (
     "robustness",
 )
 REQUIRED_KEYS = frozenset({"id", "category", "source"})
-ALLOWED_KEYS = REQUIRED_KEYS | {"pair", "expect", "forbid", "skip", "note"}
+ALLOWED_KEYS = REQUIRED_KEYS | {"pair", "expect", "forbid", "skip", "note", "example", "counter"}
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 RESULTS_SCHEMA_VERSION = 1
 
@@ -73,6 +78,8 @@ class Case:
     skip: tuple[str, ...] = ()
     pair: str | None = None
     note: str = ""
+    example: str = ""
+    counter: tuple[str, ...] = ()
     file: str = ""
 
 
@@ -123,13 +130,14 @@ def _parse_case(raw: Any, where: str, filename: str, errors: list[str]) -> Case 
     source = raw.get("source")
     if "source" in raw and not (isinstance(source, str) and source.strip()):
         errors.append(f"{where}: source must be a non-empty string")
-    for key in ("pair", "note"):
+    for key in ("pair", "note", "example"):
         if raw.get(key) is not None and not isinstance(raw[key], str):
             errors.append(f"{where}: '{key}' must be a string")
 
     expect = _string_list(raw.get("expect"), where, "expect", errors)
     forbid = _string_list(raw.get("forbid"), where, "forbid", errors)
     skip = _string_list(raw.get("skip"), where, "skip", errors)
+    counter = _string_list(raw.get("counter"), where, "counter", errors)
     for pattern in expect + forbid:
         try:
             compile_pattern(pattern)
@@ -141,7 +149,7 @@ def _parse_case(raw: Any, where: str, filename: str, errors: list[str]) -> Case 
 
     if len(errors) > n_errors:
         return None
-    return Case(
+    case = Case(
         id=case_id,
         category=category,
         source=source.strip(),
@@ -150,15 +158,34 @@ def _parse_case(raw: Any, where: str, filename: str, errors: list[str]) -> Case 
         skip=skip,
         pair=raw.get("pair"),
         note=raw.get("note") or "",
+        example=(raw.get("example") or "").strip(),
+        counter=counter,
         file=filename,
     )
+    errors.extend(f"{where}: {problem}" for problem in self_test(case))
+    return case if len(errors) == n_errors else None
+
+
+def self_test(case: Case) -> list[str]:
+    """Problems with a case's own example (must pass) and counter-examples (must fail)."""
+    problems = []
+    if case.example:
+        failed = evaluate_case(case, case.example).failed_checks
+        if failed:
+            names = ", ".join(f"{c.name} ({c.detail})" if c.detail else c.name for c in failed)
+            problems.append(f"example fails its own checks: {names}")
+    for bad in case.counter:
+        if evaluate_case(case, bad).passed:
+            problems.append(f"counter-example passes every check: {bad!r}")
+    return problems
 
 
 def load_cases(paths: Iterable[str | Path]) -> list[Case]:
     """Load and validate every case in the given files or directories.
 
     Raises :class:`SuiteError` listing all problems: unknown keys, duplicate ids, unknown
-    categories or macros, invalid regexes, unknown skipped checks, and pairs with one case.
+    categories or macros, invalid regexes, unknown skipped checks, pairs with one case, and
+    examples or counter-examples that disagree with their own case.
     """
     files = find_case_files(paths)
     if not files:
