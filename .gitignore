@@ -22,6 +22,8 @@ venv/
 *.safetensors
 *.bin
 *.pt
+# Per-sentence corpus outputs: derived from CC BY-NC test data
+results/corpus/outputs/
 
 # Editors and OS
 .vscode/

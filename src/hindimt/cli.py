@@ -14,7 +14,7 @@ from typing import Any
 
 import hindimt
 from hindimt.checks import run_case_checks, run_generic_checks
-from hindimt.corpus import build_corpus_results, compare_runs, load_results, translate_pairs
+from hindimt.corpus import build_corpus_results, compare_runs, translate_pairs, write_outputs
 from hindimt.data import load_pairs, sample_pairs
 from hindimt.metrics import DEFAULT_RESAMPLES, DEFAULT_SEED, METRICS
 from hindimt.suite import CATEGORIES, SuiteError, build_results, load_cases, run_suite
@@ -157,18 +157,18 @@ def cmd_corpus(args: argparse.Namespace) -> int:
     payload = {"label": _label(args), **payload}
     out = args.out or DEFAULT_RESULTS / "corpus" / f"{_label(args)}.json"
     _write_json(payload, out)
+    outputs = write_outputs(out, pairs, hyps)
 
     print(f"{system.name} on {len(pairs)} sentences of {args.data} (95% bootstrap CI):")
     for name in METRICS:
         print(f"  {name:<7} {_fmt_ci(payload['metrics'][name])}")
-    print(f"wrote {out}")
+    print(f"wrote {out} and {outputs}")
     return 0
 
 
 def cmd_compare(args: argparse.Namespace) -> int:
-    a, b = load_results(args.a), load_results(args.b)
-    result = compare_runs(a, b, args.data, resamples=args.resamples, seed=args.seed)
-    label_a, label_b = a.get("label", a["system"]), b.get("label", b["system"])
+    result = compare_runs(args.a, args.b, args.data, resamples=args.resamples, seed=args.seed)
+    label_a, label_b = result["a"], result["b"]
     print(
         f"{label_b} minus {label_a} on {result['sentences']} sentences (paired bootstrap, 95% CI):"
     )
@@ -179,7 +179,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
             f"  [{row['ci_low']:+.2f}, {row['ci_high']:+.2f}]  {verdict}"
         )
     if args.out:
-        _write_json({"a": label_a, "b": label_b, **result}, args.out)
+        _write_json(result, args.out)
         print(f"wrote {args.out}")
     return 0
 

@@ -58,11 +58,13 @@ def test_corpus_writes_scores_outputs_and_timing(toy_systems, data_file, tmp_pat
     assert payload["kind"] == "corpus"
     assert payload["label"] == "toy-good"
     assert payload["metrics"]["chrf"]["score"] == pytest.approx(100.0)
-    assert [row["id"] for row in payload["outputs"]] == ["s1", "s2", "s3", "s4"]
+    assert "outputs" not in payload
+    outputs = (out.parent / "outputs" / "toy-good.jsonl").read_text(encoding="utf-8").splitlines()
+    assert [json.loads(line)["id"] for line in outputs] == ["s1", "s2", "s3", "s4"]
     assert payload["data"]["sentences"] == 4
     assert payload["meta"]["num_parameters"] == 1_000_000
     assert payload["meta"]["translated_sentences"] == 4
-    assert "hi" not in payload["outputs"][0]  # references are never copied into results
+    assert "hi" not in json.loads(outputs[0])  # references are never copied into results
 
 
 def test_corpus_limit_takes_a_seeded_subset(toy_systems, data_file, tmp_path):
@@ -108,3 +110,12 @@ def test_missing_dataset_is_a_clear_error(toy_systems, tmp_path, capsys):
     code = main(["corpus", "-s", "toy-good", "--data", str(tmp_path / "none.jsonl")])
     assert code == 2
     assert "download_data.py" in capsys.readouterr().err
+
+
+def test_compare_needs_the_outputs_file(toy_systems, data_file, tmp_path, capsys):
+    a = run_corpus("toy-weak", data_file, tmp_path)
+    b = run_corpus("toy-good", data_file, tmp_path)
+    (a.parent / "outputs" / "toy-weak.jsonl").unlink()
+    capsys.readouterr()
+    assert main(["compare", str(a), str(b), "--data", str(data_file)]) == 2
+    assert "per-sentence outputs" in capsys.readouterr().err
