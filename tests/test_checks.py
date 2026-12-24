@@ -139,3 +139,15 @@ def test_case_checks_expect_and_forbid():
     wrong = run_case_checks("डॉक्टर ने कहा कि वह कल आएंगे।", expect=["{FUT_F}"], forbid=["{FUT_M}"])
     assert [r.passed for r in wrong] == [False, False]
     assert "आएंगे" in wrong[1].detail
+
+
+def test_past_went_and_neg_macros():
+    assert matches("{PAST_F}", "वह तैयार थी।")
+    assert matches("{PAST_M}", "वह तैयार थे।")
+    assert not matches("{PAST_M}", "वह थका हुआ है")  # था only as a whole word
+    assert matches("{WENT_F}", "वह घर चली गईं")
+    assert matches("{WENT_M}", "वह घर चला गया")
+    assert not matches("{WENT_F}", "मैकेनिक देर से आई")  # आई is not गई
+    assert matches("{NEG}", "तार को मत छुओ")
+    assert matches("{NEG}", "न तो रवि")
+    assert not matches("{NEG}", "नहाना और नमक")

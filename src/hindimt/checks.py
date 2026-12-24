@@ -110,6 +110,14 @@ MACROS: dict[str, str] = {
     # Progressive: रही / रहीं vs रहा / रहे.
     "PROG_F": "रही(?:ं)?{END}",
     "PROG_M": "(?:रहा|रहे){END}",
+    # Past "was": थी / थीं vs था / थे.
+    "PAST_F": "{START}(?:थी|थीं){END}",
+    "PAST_M": "{START}(?:था|थे){END}",
+    # Perfective of जाना ("went"), also the auxiliary in चली गई / चला गया.
+    "WENT_F": "{START}(?:गई|गयी|गईं|गयीं){END}",
+    "WENT_M": "{START}(?:गया|गए|गये){END}",
+    # A standalone negation word.
+    "NEG": "{START}(?:नहीं|न|ना|मत){END}",
     # Informal and formal "you".
     "TUM": ("{START}(?:तुम|तुम्हें|तुमने|तुमसे|तुमको|तुम्हारा|तुम्हारी|तुम्हारे|तू|तूने|तुझे|तुझको|तुझसे|तेरा|तेरी|तेरे){END}"),
     "AAP": "{START}(?:आप|आपको|आपने|आपसे|आपका|आपकी|आपके){END}",
