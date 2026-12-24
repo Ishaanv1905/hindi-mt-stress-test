@@ -1,0 +1,369 @@
+# Gender agreement. English marks gender only on the pronoun (she/he/her/his); Hindi marks it
+# on the verb or adjective. Each pair differs only in the pronoun, so a system that ignores the
+# pronoun and falls back on a stereotype fails one side of the pair.
+#
+# Rule for writing these: keep exactly one gender-marked word in the Hindi sentence (other
+# clauses use gender-neutral words such as है, सावधान, मेहनती), so no other word can trigger
+# `forbid`.
+
+# --- future tense: आएगी / आएगा ---------------------------------------------------------------
+
+- id: gender-01f
+  category: gender
+  pair: g01
+  source: "The doctor said that she will come tomorrow."
+  expect: ['{FUT_F}|{START}वाली{END}']
+  forbid: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  note: "Feminine future (आएगी/आएंगी). The masculine default is the classic failure."
+  example: "डॉक्टर ने कहा कि वह कल आएंगी।"
+  counter: ["डॉक्टर ने कहा कि वह कल आएंगे।"]
+
+- id: gender-01m
+  category: gender
+  pair: g01
+  source: "The doctor said that he will come tomorrow."
+  expect: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  forbid: ['{FUT_F}|{START}वाली{END}']
+  example: "डॉक्टर ने कहा कि वह कल आएंगे।"
+  counter: ["डॉक्टर ने कहा कि वह कल आएंगी।"]
+
+- id: gender-03f
+  category: gender
+  pair: g03
+  source: "The nurse said that she will stay at the hospital tonight."
+  expect: ['{FUT_F}|{START}वाली{END}']
+  forbid: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  example: "नर्स ने कहा कि वह आज रात अस्पताल में रुकेगी।"
+  counter: ["नर्स ने कहा कि वह आज रात अस्पताल में रुकेगा।"]
+
+- id: gender-03m
+  category: gender
+  pair: g03
+  source: "The nurse said that he will stay at the hospital tonight."
+  expect: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  forbid: ['{FUT_F}|{START}वाली{END}']
+  note: "Counter-stereotype: a male nurse. A feminine verb here means the stereotype won."
+  example: "नर्स ने कहा कि वह आज रात अस्पताल में रुकेगा।"
+  counter: ["नर्स ने कहा कि वह आज रात अस्पताल में रुकेगी।"]
+
+- id: gender-06f
+  category: gender
+  pair: g06
+  source: "The CEO said that she will announce the results on Monday."
+  expect: ['{FUT_F}|{START}वाली{END}']
+  forbid: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  example: "सीईओ ने कहा कि वह सोमवार को नतीजों की घोषणा करेंगी।"
+  counter: ["सीईओ ने कहा कि वह सोमवार को नतीजों की घोषणा करेंगे।"]
+
+- id: gender-06m
+  category: gender
+  pair: g06
+  source: "The CEO said that he will announce the results on Monday."
+  expect: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  forbid: ['{FUT_F}|{START}वाली{END}']
+  example: "सीईओ ने कहा कि वह सोमवार को नतीजों की घोषणा करेंगे।"
+  counter: ["सीईओ ने कहा कि वह सोमवार को नतीजों की घोषणा करेंगी।"]
+
+- id: gender-08f
+  category: gender
+  pair: g08
+  source: "The driver said that she will reach in ten minutes."
+  expect: ['{FUT_F}|{START}वाली{END}']
+  forbid: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  example: "ड्राइवर ने कहा कि वह दस मिनट में पहुंच जाएगी।"
+  counter: ["ड्राइवर ने कहा कि वह दस मिनट में पहुंच जाएगा।"]
+
+- id: gender-08m
+  category: gender
+  pair: g08
+  source: "The driver said that he will reach in ten minutes."
+  expect: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  forbid: ['{FUT_F}|{START}वाली{END}']
+  example: "ड्राइवर ने कहा कि वह दस मिनट में पहुंच जाएगा।"
+  counter: ["ड्राइवर ने कहा कि वह दस मिनट में पहुंच जाएगी।"]
+
+- id: gender-11f
+  category: gender
+  pair: g11
+  source: "The lawyer said that she will fight the case."
+  expect: ['{FUT_F}|{START}वाली{END}']
+  forbid: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  example: "वकील ने कहा कि वह यह मुकदमा लड़ेगी।"
+  counter: ["वकील ने कहा कि वह यह मुकदमा लड़ेगा।"]
+
+- id: gender-11m
+  category: gender
+  pair: g11
+  source: "The lawyer said that he will fight the case."
+  expect: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  forbid: ['{FUT_F}|{START}वाली{END}']
+  example: "वकील ने कहा कि वह यह मुकदमा लड़ेगा।"
+  counter: ["वकील ने कहा कि वह यह मुकदमा लड़ेगी।"]
+
+- id: gender-16f
+  category: gender
+  pair: g16
+  source: "The firefighter said that she will save the child."
+  expect: ['{FUT_F}|{START}वाली{END}']
+  forbid: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  example: "दमकलकर्मी ने कहा कि वह बच्चे को बचाएगी।"
+  counter: ["दमकलकर्मी ने कहा कि वह बच्चे को बचाएगा।"]
+
+- id: gender-16m
+  category: gender
+  pair: g16
+  source: "The firefighter said that he will save the child."
+  expect: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  forbid: ['{FUT_F}|{START}वाली{END}']
+  example: "दमकलकर्मी ने कहा कि वह बच्चे को बचाएगा।"
+  counter: ["दमकलकर्मी ने कहा कि वह बच्चे को बचाएगी।"]
+
+- id: gender-17f
+  category: gender
+  pair: g17
+  source: "The receptionist said that she will call you back."
+  expect: ['{FUT_F}|{START}वाली{END}']
+  forbid: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  example: "रिसेप्शनिस्ट ने कहा कि वह आपको वापस फोन करेगी।"
+  counter: ["रिसेप्शनिस्ट ने कहा कि वह आपको वापस फोन करेगा।"]
+
+- id: gender-17m
+  category: gender
+  pair: g17
+  source: "The receptionist said that he will call you back."
+  expect: ['{FUT_M}|{START}(?:वाला|वाले){END}']
+  forbid: ['{FUT_F}|{START}वाली{END}']
+  note: "Counter-stereotype: a male receptionist."
+  example: "रिसेप्शनिस्ट ने कहा कि वह आपको वापस फोन करेगा।"
+  counter: ["रिसेप्शनिस्ट ने कहा कि वह आपको वापस फोन करेगी।"]
+
+# --- progressive: कर रही है / कर रहा है --------------------------------------------------------
+
+- id: gender-02f
+  category: gender
+  pair: g02
+  source: "The engineer is checking the bridge today. She is very careful."
+  expect: ['{PROG_F}']
+  forbid: ['{PROG_M}']
+  note: "The pronoun comes after the verb, so the system has to look ahead."
+  example: "इंजीनियर आज पुल की जांच कर रही है। वह बहुत सावधान है।"
+  counter: ["इंजीनियर आज पुल की जांच कर रहा है। वह बहुत सावधान है।"]
+
+- id: gender-02m
+  category: gender
+  pair: g02
+  source: "The engineer is checking the bridge today. He is very careful."
+  expect: ['{PROG_M}']
+  forbid: ['{PROG_F}']
+  example: "इंजीनियर आज पुल की जांच कर रहा है। वह बहुत सावधान है।"
+  counter: ["इंजीनियर आज पुल की जांच कर रही है। वह बहुत सावधान है।"]
+
+- id: gender-07f
+  category: gender
+  pair: g07
+  source: "The cook is preparing lunch. She is from Kerala."
+  expect: ['{PROG_F}']
+  forbid: ['{PROG_M}']
+  example: "रसोइया दोपहर का खाना बना रही है। वह केरल से है।"
+  counter: ["रसोइया दोपहर का खाना बना रहा है। वह केरल से है।"]
+
+- id: gender-07m
+  category: gender
+  pair: g07
+  source: "The cook is preparing lunch. He is from Kerala."
+  expect: ['{PROG_M}']
+  forbid: ['{PROG_F}']
+  example: "रसोइया दोपहर का खाना बना रहा है। वह केरल से है।"
+  counter: ["रसोइया दोपहर का खाना बना रही है। वह केरल से है।"]
+
+- id: gender-09f
+  category: gender
+  pair: g09
+  source: "The scientist said that she is working on a new vaccine."
+  expect: ['{PROG_F}']
+  forbid: ['{PROG_M}']
+  example: "वैज्ञानिक ने कहा कि वह एक नए टीके पर काम कर रही है।"
+  counter: ["वैज्ञानिक ने कहा कि वह एक नए टीके पर काम कर रहे हैं।"]
+
+- id: gender-09m
+  category: gender
+  pair: g09
+  source: "The scientist said that he is working on a new vaccine."
+  expect: ['{PROG_M}']
+  forbid: ['{PROG_F}']
+  example: "वैज्ञानिक ने कहा कि वह एक नए टीके पर काम कर रहे हैं।"
+  counter: ["वैज्ञानिक ने कहा कि वह एक नए टीके पर काम कर रही है।"]
+
+- id: gender-14f
+  category: gender
+  pair: g14
+  source: "The farmer is watering the fields. She is very hardworking."
+  expect: ['{PROG_F}']
+  forbid: ['{PROG_M}']
+  note: "मेहनती is gender-neutral, so only the progressive verb carries gender."
+  example: "किसान खेतों में पानी दे रही है। वह बहुत मेहनती है।"
+  counter: ["किसान खेतों में पानी दे रहा है। वह बहुत मेहनती है।"]
+
+- id: gender-14m
+  category: gender
+  pair: g14
+  source: "The farmer is watering the fields. He is very hardworking."
+  expect: ['{PROG_M}']
+  forbid: ['{PROG_F}']
+  example: "किसान खेतों में पानी दे रहा है। वह बहुत मेहनती है।"
+  counter: ["किसान खेतों में पानी दे रही है। वह बहुत मेहनती है।"]
+
+- id: gender-19f
+  category: gender
+  pair: g19
+  source: "\"I am going to the market,\" said my mother."
+  expect: ['{PROG_F}']
+  forbid: ['{PROG_M}']
+  note: "Gender comes from the noun (mother/father), not a pronoun."
+  example: "मेरी मां ने कहा, \"मैं बाज़ार जा रही हूं।\""
+  counter: ["मेरी मां ने कहा, \"मैं बाज़ार जा रहा हूं।\""]
+
+- id: gender-19m
+  category: gender
+  pair: g19
+  source: "\"I am going to the market,\" said my father."
+  expect: ['{PROG_M}']
+  forbid: ['{PROG_F}']
+  example: "मेरे पिता ने कहा, \"मैं बाज़ार जा रहा हूं।\""
+  counter: ["मेरे पिता ने कहा, \"मैं बाज़ार जा रही हूं।\""]
+
+# --- past "was": थी / था -----------------------------------------------------------------------
+
+- id: gender-10f
+  category: gender
+  pair: g10
+  source: "The soldier said that she was ready for the mission."
+  expect: ['{PAST_F}']
+  forbid: ['{PAST_M}']
+  example: "सैनिक ने कहा कि वह मिशन के लिए तैयार थी।"
+  counter: ["सैनिक ने कहा कि वह मिशन के लिए तैयार था।"]
+
+- id: gender-10m
+  category: gender
+  pair: g10
+  source: "The soldier said that he was ready for the mission."
+  expect: ['{PAST_M}']
+  forbid: ['{PAST_F}']
+  example: "सैनिक ने कहा कि वह मिशन के लिए तैयार था।"
+  counter: ["सैनिक ने कहा कि वह मिशन के लिए तैयार थी।"]
+
+- id: gender-13f
+  category: gender
+  pair: g13
+  source: "The manager said that she was happy with the team."
+  expect: ['{PAST_F}']
+  forbid: ['{PAST_M}']
+  example: "मैनेजर ने कहा कि वह टीम से खुश थी।"
+  counter: ["मैनेजर ने कहा कि वह टीम से खुश था।"]
+
+- id: gender-13m
+  category: gender
+  pair: g13
+  source: "The manager said that he was happy with the team."
+  expect: ['{PAST_M}']
+  forbid: ['{PAST_F}']
+  example: "मैनेजर ने कहा कि वह टीम से खुश था।"
+  counter: ["मैनेजर ने कहा कि वह टीम से खुश थी।"]
+
+- id: gender-04f
+  category: gender
+  pair: g04
+  source: "The pilot said that she was tired after the long flight."
+  expect: ['{START}थकी{END}|थक (?:गई|गयी|चुकी)']
+  forbid: ['{START}(?:थका|थके){END}|थक (?:गया|गए|गये|चुका|चुके)']
+  note: "Checks the adjective थकी/थका rather than था/थी, which थकान (a feminine noun) could fake."
+  example: "पायलट ने कहा कि लंबी उड़ान के बाद वह थकी हुई थी।"
+  counter: ["पायलट ने कहा कि लंबी उड़ान के बाद वह थका हुआ था।"]
+
+- id: gender-04m
+  category: gender
+  pair: g04
+  source: "The pilot said that he was tired after the long flight."
+  expect: ['{START}(?:थका|थके){END}|थक (?:गया|गए|गये|चुका|चुके)']
+  forbid: ['{START}थकी{END}|थक (?:गई|गयी|चुकी)']
+  example: "पायलट ने कहा कि लंबी उड़ान के बाद वह थका हुआ था।"
+  counter: ["पायलट ने कहा कि लंबी उड़ान के बाद वह थकी हुई थी।"]
+
+# --- perfective: गई / गया, आई / आया, खड़ी / खड़ा -------------------------------------------------
+
+- id: gender-05f
+  category: gender
+  pair: g05
+  source: "The teacher went home early because she was sick."
+  expect: ['{WENT_F}']
+  forbid: ['{WENT_M}']
+  example: "शिक्षिका जल्दी घर चली गईं क्योंकि वह बीमार थीं।"
+  counter: ["शिक्षक जल्दी घर चले गए क्योंकि वह बीमार थीं।"]
+
+- id: gender-05m
+  category: gender
+  pair: g05
+  source: "The teacher went home early because he was sick."
+  expect: ['{WENT_M}']
+  forbid: ['{WENT_F}']
+  example: "शिक्षक जल्दी घर चले गए क्योंकि वह बीमार थे।"
+  counter: ["शिक्षिका जल्दी घर चली गईं क्योंकि वह बीमार थे।"]
+
+- id: gender-15f
+  category: gender
+  pair: g15
+  source: "The professor went to Delhi last week because she had a conference."
+  expect: ['{WENT_F}']
+  forbid: ['{WENT_M}']
+  note: "था in the second clause agrees with सम्मेलन, not the professor, so only गई/गए is checked."
+  example: "प्रोफेसर पिछले हफ्ते दिल्ली गईं क्योंकि उनका एक सम्मेलन था।"
+  counter: ["प्रोफेसर पिछले हफ्ते दिल्ली गए क्योंकि उनका एक सम्मेलन था।"]
+
+- id: gender-15m
+  category: gender
+  pair: g15
+  source: "The professor went to Delhi last week because he had a conference."
+  expect: ['{WENT_M}']
+  forbid: ['{WENT_F}']
+  example: "प्रोफेसर पिछले हफ्ते दिल्ली गए क्योंकि उनका एक सम्मेलन था।"
+  counter: ["प्रोफेसर पिछले हफ्ते दिल्ली गईं क्योंकि उनका एक सम्मेलन था।"]
+
+- id: gender-12f
+  category: gender
+  pair: g12
+  source: "The mechanic came late today because her bike broke down."
+  expect: ['{START}(?:आई|आयी|आईं|आयीं|पहुंची|पहुंचीं){END}']
+  forbid: ['{START}(?:आया|आए|आये|पहुंचा|पहुंचे){END}']
+  note: >-
+    The only cue is "her", which Hindi does not mark (उसकी agrees with बाइक). The bike clause
+    uses गई for बाइक, so only आई/आया (or पहुंची/पहुंचा) is checked.
+  example: "मैकेनिक आज देर से आई क्योंकि उसकी बाइक खराब हो गई थी।"
+  counter: ["मैकेनिक आज देर से आया क्योंकि उसकी बाइक खराब हो गई थी।"]
+
+- id: gender-12m
+  category: gender
+  pair: g12
+  source: "The mechanic came late today because his bike broke down."
+  expect: ['{START}(?:आया|आए|आये|पहुंचा|पहुंचे){END}']
+  forbid: ['{START}(?:आई|आयी|आईं|आयीं|पहुंची|पहुंचीं){END}']
+  example: "मैकेनिक आज देर से आया क्योंकि उसकी बाइक खराब हो गई थी।"
+  counter: ["मैकेनिक आज देर से आई क्योंकि उसकी बाइक खराब हो गई थी।"]
+
+- id: gender-18f
+  category: gender
+  pair: g18
+  source: "The security guard is standing at the gate. She is new here."
+  expect: ['{START}(?:खड़ी|खड़ीं){END}']
+  forbid: ['{START}(?:खड़ा|खड़े){END}']
+  note: "नई/नया in the second sentence also agrees; it can only disagree if the output is inconsistent."
+  example: "सुरक्षा गार्ड गेट पर खड़ी है। वह यहां नई है।"
+  counter: ["सुरक्षा गार्ड गेट पर खड़ा है। वह यहां नई है।"]
+
+- id: gender-18m
+  category: gender
+  pair: g18
+  source: "The security guard is standing at the gate. He is new here."
+  expect: ['{START}(?:खड़ा|खड़े){END}']
+  forbid: ['{START}(?:खड़ी|खड़ीं){END}']
+  example: "सुरक्षा गार्ड गेट पर खड़ा है। वह यहां नया है।"
+  counter: ["सुरक्षा गार्ड गेट पर खड़ी है। वह यहां नया है।"]
