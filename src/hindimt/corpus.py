@@ -28,7 +28,7 @@ from hindimt.metrics import (
     paired_bootstrap,
     signatures,
 )
-from hindimt.systems.base import Translator
+from hindimt.systems.base import Translator, translate_all
 
 log = logging.getLogger(__name__)
 
@@ -36,19 +36,7 @@ log = logging.getLogger(__name__)
 def translate_pairs(
     translator: Translator, pairs: Sequence[Pair], batch_size: int = 16
 ) -> list[str]:
-    if batch_size < 1:
-        raise ValueError("batch_size must be at least 1")
-    outputs: list[str] = []
-    for start in range(0, len(pairs), batch_size):
-        batch = [pair.en for pair in pairs[start : start + batch_size]]
-        translated = translator.translate(batch)
-        if len(translated) != len(batch):
-            raise RuntimeError(
-                f"{translator.name} returned {len(translated)} outputs for {len(batch)} inputs"
-            )
-        outputs.extend(translated)
-        log.info("%s: translated %d/%d sentences", translator.name, len(outputs), len(pairs))
-    return outputs
+    return translate_all(translator, [pair.en for pair in pairs], batch_size=batch_size)
 
 
 def build_corpus_results(

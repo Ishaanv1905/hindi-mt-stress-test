@@ -1,6 +1,13 @@
 import pytest
 
-from hindimt.systems import CachedTranslator, available_systems, config_id, get_system, register
+from hindimt.systems import (
+    CachedTranslator,
+    available_systems,
+    config_id,
+    get_system,
+    register,
+    translate_all,
+)
 from hindimt.systems import base as systems_base
 from hindimt.systems.echo import TableTranslator
 
@@ -107,3 +114,25 @@ def test_cache_rejects_wrong_output_count(tmp_path):
 
     with pytest.raises(RuntimeError, match="0 outputs for 1 inputs"):
         CachedTranslator(Broken(), tmp_path).translate(["a"])
+
+
+def test_translate_all_batches_by_length_and_keeps_input_order():
+    system = CountingTranslator()
+    texts = ["a much longer sentence", "hi", "medium one", "yo", "the longest sentence of them all"]
+    assert translate_all(system, texts, batch_size=2) == [t.upper() for t in texts]
+    assert system.calls == [
+        ["hi", "yo"],
+        ["medium one", "a much longer sentence"],
+        ["the longest sentence of them all"],
+    ]
+
+
+def test_translate_all_checks_output_count():
+    class Lossy(CountingTranslator):
+        def translate(self, texts):
+            return list(texts)[:-1]
+
+    with pytest.raises(RuntimeError, match="returned 1 outputs for 2 inputs"):
+        translate_all(Lossy(), ["a", "b"], batch_size=2)
+    with pytest.raises(ValueError, match="batch_size"):
+        translate_all(Lossy(), ["a"], batch_size=0)

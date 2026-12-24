@@ -38,7 +38,7 @@ from hindimt.checks import (
     run_generic_checks,
 )
 from hindimt.meta import run_metadata
-from hindimt.systems.base import Translator
+from hindimt.systems.base import Translator, translate_all
 
 log = logging.getLogger(__name__)
 
@@ -266,18 +266,8 @@ def run_suite(
     translator: Translator, cases: Sequence[Case], batch_size: int = 16
 ) -> list[CaseResult]:
     """Translate every case source in batches and score the outputs."""
-    if batch_size < 1:
-        raise ValueError("batch_size must be at least 1")
-    outputs: list[str] = []
-    for start in range(0, len(cases), batch_size):
-        batch = [case.source for case in cases[start : start + batch_size]]
-        translated = translator.translate(batch)
-        if len(translated) != len(batch):
-            raise RuntimeError(
-                f"{translator.name} returned {len(translated)} outputs for {len(batch)} inputs"
-            )
-        outputs.extend(translated)
-        log.info("%s: translated %d/%d cases", translator.name, len(outputs), len(cases))
+    sources = [case.source for case in cases]
+    outputs = translate_all(translator, sources, batch_size=batch_size, what="cases")
     return [evaluate_case(case, output) for case, output in zip(cases, outputs, strict=True)]
 
 

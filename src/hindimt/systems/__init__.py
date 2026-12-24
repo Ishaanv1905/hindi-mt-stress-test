@@ -10,6 +10,7 @@ from hindimt.systems.base import (
     get_system,
     num_parameters,
     register,
+    translate_all,
 )
 
 __all__ = [
@@ -22,4 +23,5 @@ __all__ = [
     "get_system",
     "num_parameters",
     "register",
+    "translate_all",
 ]

@@ -114,6 +114,35 @@ def run_stats(system: Translator) -> dict[str, Any]:
     return {}
 
 
+def translate_all(
+    translator: Translator, texts: Sequence[str], batch_size: int = 16, what: str = "sentences"
+) -> list[str]:
+    """Translate ``texts`` in batches and return the outputs in input order.
+
+    Batches are formed from length-sorted inputs, so that sentences of similar length are
+    padded together: neural systems then waste far less compute on padding. Each output is
+    still placed back at its input's position.
+    """
+    if batch_size < 1:
+        raise ValueError("batch_size must be at least 1")
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    outputs = [""] * len(texts)
+    done = 0
+    for start in range(0, len(order), batch_size):
+        indices = order[start : start + batch_size]
+        batch = [texts[i] for i in indices]
+        translated = translator.translate(batch)
+        if len(translated) != len(batch):
+            raise RuntimeError(
+                f"{translator.name} returned {len(translated)} outputs for {len(batch)} inputs"
+            )
+        for i, output in zip(indices, translated, strict=True):
+            outputs[i] = output
+        done += len(batch)
+        log.info("%s: translated %d/%d %s", translator.name, done, len(texts), what)
+    return outputs
+
+
 class TimedTranslator:
     """Measures wall-clock time spent inside the wrapped system's ``translate`` calls.
 
