@@ -23,6 +23,7 @@ classifiers = [
 [project.optional-dependencies]
 data = ["pyarrow>=14"]
 plots = ["matplotlib>=3.7"]
+models = ["torch>=2.2", "transformers>=4.45", "sentencepiece>=0.2"]
 dev = ["pytest>=8", "ruff>=0.8", "matplotlib>=3.7"]
 
 [project.scripts]

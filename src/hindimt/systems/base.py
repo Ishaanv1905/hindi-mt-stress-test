@@ -23,7 +23,7 @@ from typing import Any, Protocol, runtime_checkable
 log = logging.getLogger(__name__)
 
 # Modules that register built-in systems when imported. They must stay cheap to import.
-BUILTIN_SYSTEM_MODULES = ("hindimt.systems.echo",)
+BUILTIN_SYSTEM_MODULES = ("hindimt.systems.echo", "hindimt.systems.nllb")
 
 
 @runtime_checkable
@@ -102,6 +102,16 @@ def num_parameters(system: Translator) -> int | None:
         if inner is None:
             return None
         system = inner
+
+
+def run_stats(system: Translator) -> dict[str, Any]:
+    """Counters a system reports about its own run (via a ``stats()`` method), if any."""
+    while system is not None:
+        stats = getattr(system, "stats", None)
+        if callable(stats):
+            return dict(stats())
+        system = getattr(system, "inner", None)
+    return {}
 
 
 class TimedTranslator:

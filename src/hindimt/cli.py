@@ -26,6 +26,7 @@ from hindimt.systems import (
     get_system,
     num_parameters,
 )
+from hindimt.systems.base import run_stats
 
 DEFAULT_CASES = Path("stress_tests")
 DEFAULT_CACHE = Path(".cache/translations")
@@ -55,6 +56,7 @@ def _run_extra(system: Translator, timed: TimedTranslator, batch_size: int) -> d
     params = num_parameters(system)
     if params is not None:
         extra["num_parameters"] = params
+    extra.update(run_stats(system))
     if isinstance(system, CachedTranslator):
         extra["cache"] = {"hits": system.hits, "misses": system.misses}
     return extra
