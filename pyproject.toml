@@ -22,7 +22,8 @@ classifiers = [
 
 [project.optional-dependencies]
 data = ["pyarrow>=14"]
-dev = ["pytest>=8", "ruff>=0.8"]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=8", "ruff>=0.8", "matplotlib>=3.7"]
 
 [project.scripts]
 hindimt = "hindimt.cli:main"

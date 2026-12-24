@@ -184,6 +184,15 @@ def cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    from hindimt.report import write_report  # matplotlib is only needed here
+
+    written = write_report(args.results_dir, readme=args.readme if args.update_readme else None)
+    for path in written:
+        print(f"wrote {path}")
+    return 0
+
+
 # --- parser ---------------------------------------------------------------------------------
 
 
@@ -254,6 +263,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=Path, help="also write the comparison as JSON")
     p.set_defaults(func=cmd_compare)
 
+    p = sub.add_parser("report", help="tables and charts from results/; optionally update README")
+    p.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
+    p.add_argument("--update-readme", action="store_true")
+    p.add_argument("--readme", type=Path, default=Path("README.md"))
+    p.set_defaults(func=cmd_report)
     return parser
 
 
