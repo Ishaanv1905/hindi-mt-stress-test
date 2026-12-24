@@ -1,6 +1,6 @@
 import pytest
 
-from hindimt.text import devanagari_share, extract_numbers, normalize, words
+from hindimt.text import devanagari_share, extract_numbers, normalize, spoken_numbers, words
 
 
 @pytest.mark.parametrize(
@@ -60,3 +60,18 @@ def test_extract_numbers(text, numbers):
 def test_words_keep_matras_and_drop_punctuation():
     assert words("वह कल आएगी। क्या?") == ["वह", "कल", "आएगी", "क्या"]
     assert words("Hello, world!") == ["Hello", "world"]
+
+
+@pytest.mark.parametrize(
+    ("text", "numbers"),
+    [
+        ("सुबह नौ बजे से शाम छह बजे", ["9", "6"]),
+        ("पाँच किताबें", ["5"]),  # chandrabindu spelling
+        ("45 लाख रुपये", ["4500000"]),
+        ("दो करोड़", ["20000000"]),
+        ("१२ हज़ार", ["12000"]),
+        ("कमरा 12 में", []),  # plain digits are extract_numbers' job
+    ],
+)
+def test_spoken_numbers(text, numbers):
+    assert spoken_numbers(text) == numbers

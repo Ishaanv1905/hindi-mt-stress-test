@@ -18,7 +18,14 @@ from dataclasses import dataclass
 from functools import lru_cache
 from itertools import pairwise
 
-from hindimt.text import WORD_CHARS, devanagari_share, extract_numbers, normalize, words
+from hindimt.text import (
+    WORD_CHARS,
+    devanagari_share,
+    extract_numbers,
+    normalize,
+    spoken_numbers,
+    words,
+)
 
 MIN_DEVANAGARI_SHARE = 0.6
 LENGTH_RATIO_RANGE = (0.4, 3.0)
@@ -50,7 +57,10 @@ def check_script(source: str, output: str) -> CheckResult:
 
 
 def check_numbers(source: str, output: str) -> CheckResult:
+    """Every number in the source must appear in the output, as digits or spelled out."""
     missing = Counter(extract_numbers(source)) - Counter(extract_numbers(output))
+    if missing:
+        missing -= Counter(spoken_numbers(output))
     if not missing:
         return CheckResult("numbers", True)
     return CheckResult("numbers", False, "missing " + ", ".join(sorted(missing.elements())))

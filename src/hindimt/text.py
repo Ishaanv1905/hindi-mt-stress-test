@@ -73,6 +73,50 @@ def extract_numbers(text: str) -> list[str]:
     return [str(int(run)) for run in _DIGIT_RUN.findall(text)]
 
 
+# Numbers a translation may spell out instead of writing digits (keys are normalised spellings,
+# see :func:`normalize`). Only zero to ten: beyond that, digits are the norm in Hindi text.
+NUMBER_WORDS = {
+    "शून्य": 0,
+    "एक": 1,
+    "दो": 2,
+    "तीन": 3,
+    "चार": 4,
+    "पांच": 5,
+    "छह": 6,
+    "छः": 6,
+    "सात": 7,
+    "आठ": 8,
+    "नौ": 9,
+    "दस": 10,
+}
+# Indian number scale words, as in "45 लाख" (4,500,000) or "दो करोड़" (20,000,000).
+SCALE_WORDS = {"हजार": 1_000, "लाख": 100_000, "करोड": 10_000_000}
+
+
+def spoken_numbers(text: str) -> list[str]:
+    """Numbers written with words: "नौ" → ``["9"]``, "45 लाख" → ``["4500000"]``.
+
+    Complements :func:`extract_numbers`, which only sees digits. A digit run counts here only
+    when a scale word follows it.
+    """
+    text = _GROUPING_COMMA.sub("", normalize(text).translate(_DEVANAGARI_DIGITS))
+    tokens = words(text)
+    found: list[str] = []
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        value = int(token) if token.isascii() and token.isdigit() else NUMBER_WORDS.get(token)
+        scale = SCALE_WORDS.get(tokens[i + 1]) if i + 1 < len(tokens) else None
+        if value is not None and scale is not None:
+            found.append(str(value * scale))
+            i += 2
+            continue
+        if value is not None and not token.isdigit():
+            found.append(str(value))
+        i += 1
+    return found
+
+
 def words(text: str) -> list[str]:
     """Split text into words, keeping Devanagari matras attached and dropping punctuation."""
     return _WORD_RE.findall(text)

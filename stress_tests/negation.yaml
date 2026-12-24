@@ -33,9 +33,10 @@
 - id: negation-05
   category: negation
   source: "Neither Ravi nor Meena knows the answer."
-  expect: ['{START}(?:न|ना) (?:तो|ही){END}', 'रवि', 'मीना']
+  expect: ['{START}(?:न|ना) (?:तो|ही){END}|दोनों.*{NEG}', 'रवि', 'मीना']
+  note: "Either the neither/nor construction or 'both ... not' keeps the meaning."
   example: "न तो रवि को और न ही मीना को जवाब पता है।"
-  counter: ["रवि और मीना जवाब जानते हैं।"]
+  counter: ["रवि और मीना जवाब जानते हैं।", "रवि और मीना दोनों को जवाब पता है।"]
 
 - id: negation-06
   category: negation

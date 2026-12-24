@@ -50,7 +50,7 @@
   category: word_sense
   pair: ws03
   source: "Please turn off the light."
-  expect: ['लाइट|बत्ती|बिजली|रोशनी']
+  expect: ['लाइट|बत्ती|बिजली|रोशनी|प्रकाश']
   forbid: ['हल्क|हलक']
   example: "कृपया लाइट बंद कर दीजिए।"
   counter: ["कृपया हल्का बंद कर दीजिए।"]

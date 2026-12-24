@@ -3,6 +3,7 @@ import pytest
 from hindimt.checks import (
     GENERIC_CHECKS,
     PatternError,
+    check_numbers,
     compile_pattern,
     expand_macros,
     run_case_checks,
@@ -151,3 +152,21 @@ def test_past_went_and_neg_macros():
     assert matches("{NEG}", "तार को मत छुओ")
     assert matches("{NEG}", "न तो रवि")
     assert not matches("{NEG}", "नहाना और नमक")
+
+
+@pytest.mark.parametrize(
+    ("source", "output"),
+    [
+        ("The flat costs 45,00,000 rupees.", "इस फ्लैट की कीमत 45 लाख रुपये है।"),
+        ("Open from 9 am to 6 pm.", "सुबह नौ बजे से शाम छह बजे तक खुला है।"),
+        ("It costs 2,00,00,000 rupees.", "इसकी कीमत दो करोड़ रुपये है।"),
+    ],
+)
+def test_numbers_may_be_spelled_out(source, output):
+    assert check_numbers(source, output).passed
+
+
+def test_spelled_out_numbers_must_still_match():
+    result = check_numbers("Open from 9 am to 6 pm.", "सुबह नौ बजे से शाम सात बजे तक।")
+    assert not result.passed
+    assert result.detail == "missing 6"
