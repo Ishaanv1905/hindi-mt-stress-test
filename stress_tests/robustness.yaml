@@ -1,0 +1,44 @@
+# Robustness to messy input: typos, all caps, chat shorthand and stray spaces. The meaning is
+# clear to a human, so the translation should be as good as for the clean sentence.
+
+- id: robustness-01
+  category: robustness
+  source: "teh weather is realy nice today"
+  expect: ['मौसम', 'आज', 'अच्छा|सुहाना|बढ़िया|शानदार|सुंदर|बेहतरीन']
+  example: "आज मौसम बहुत अच्छा है।"
+  counter: ["आज मौसम खराब है।"]
+
+- id: robustness-02
+  category: robustness
+  source: "PLEASE CLOSE THE WINDOW."
+  expect: ['खिड़की|विंडो', 'बंद']
+  example: "कृपया खिड़की बंद कर दें।"
+  counter: ["कृपया खिड़की खोल दें।"]
+
+- id: robustness-03
+  category: robustness
+  source: "where r u going??"
+  expect: ['कहां', 'जा रहे|जा रही|जा रहा']
+  example: "तुम कहां जा रहे हो?"
+  counter: ["तुम कहां हो?"]
+
+- id: robustness-04
+  category: robustness
+  source: "thx for the gift, i luv it"
+  expect: ['धन्यवाद|शुक्रिया|थैंक्स|थैंक यू', 'तोहफ़|तोहफ|उपहार|गिफ्ट', 'पसंद|प्यार|अच्छा लगा|बहुत अच्छा']
+  example: "तोहफे के लिए धन्यवाद, मुझे यह बहुत पसंद आया।"
+  counter: ["तोहफे के लिए धन्यवाद।"]
+
+- id: robustness-05
+  category: robustness
+  source: "Can   you  send me   the report ?"
+  expect: ['रिपोर्ट', 'भेज']
+  example: "क्या आप मुझे रिपोर्ट भेज सकते हैं?"
+  counter: ["क्या आप मुझे रिपोर्ट दिखा सकते हैं?"]
+
+- id: robustness-06
+  category: robustness
+  source: "i cant find my keys anywhere"
+  expect: ['चाबी|चाबियां|चाबियों|कुंजी', 'नहीं', 'कहीं']
+  example: "मुझे अपनी चाबियां कहीं नहीं मिल रहीं।"
+  counter: ["मुझे अपनी चाबियां मिल गईं।"]

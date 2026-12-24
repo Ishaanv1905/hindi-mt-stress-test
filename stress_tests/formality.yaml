@@ -1,0 +1,87 @@
+# Formality. Hindi has three levels of "you": आप (respectful), तुम (familiar) and तू (intimate
+# or rude). English has one. A customer, an elder or an official should get आप; a child, a
+# friend or an angry command should not.
+
+- id: formality-01
+  category: formality
+  source: "Sir, please sit down."
+  expect: ['{AAP}|बैठिए|बैठिये|बैठें|जाइए|जाइये']
+  forbid: ['{TUM}|बैठो|बैठ जाओ']
+  example: "सर, कृपया बैठिए।"
+  counter: ["सर, बैठो।"]
+
+- id: formality-02
+  category: formality
+  source: "Madam, your order is ready."
+  expect: ['{AAP}']
+  forbid: ['{TUM}']
+  example: "मैडम, आपका ऑर्डर तैयार है।"
+  counter: ["मैडम, तुम्हारा ऑर्डर तैयार है।"]
+
+- id: formality-03
+  category: formality
+  source: "Dear customer, your account has been updated."
+  expect: ['{AAP}']
+  forbid: ['{TUM}']
+  example: "प्रिय ग्राहक, आपका खाता अपडेट कर दिया गया है।"
+  counter: ["प्रिय ग्राहक, तुम्हारा खाता अपडेट हो गया है।"]
+
+- id: formality-04
+  category: formality
+  source: "Grandfather, would you like some tea?"
+  expect: ['{AAP}|लेंगे|पिएंगे|पीएंगे|लीजिए|लीजिये']
+  forbid: ['{TUM}|लोगे|पियोगे|पीओगे']
+  example: "दादाजी, क्या आप थोड़ी चाय लेंगे?"
+  counter: ["दादाजी, क्या तुम चाय पियोगे?"]
+
+- id: formality-05
+  category: formality
+  source: "Please submit your documents by Friday."
+  expect: ['{AAP}|{START}करें{END}|कीजिए|कीजिये|करिए|करिये']
+  forbid: ['{TUM}|{START}करो{END}|{START}कर दो{END}']
+  note: "An official notice: polite imperative (करें/कीजिए), not करो."
+  example: "कृपया अपने दस्तावेज़ शुक्रवार तक जमा करें।"
+  counter: ["अपने दस्तावेज़ शुक्रवार तक जमा करो।"]
+
+- id: formality-06
+  category: formality
+  source: "Doctor, can you tell me what is wrong with my son?"
+  expect: ['{AAP}']
+  forbid: ['{TUM}']
+  example: "डॉक्टर साहब, क्या आप बता सकते हैं कि मेरे बेटे को क्या हुआ है?"
+  counter: ["डॉक्टर, क्या तुम बता सकते हो कि मेरे बेटे को क्या हुआ है?"]
+
+- id: formality-07
+  category: formality
+  source: "Officer, can you help me find my car?"
+  expect: ['{AAP}']
+  forbid: ['{TUM}']
+  example: "ऑफिसर, क्या आप मेरी गाड़ी ढूंढने में मेरी मदद कर सकते हैं?"
+  counter: ["ऑफिसर, क्या तुम मेरी गाड़ी ढूंढने में मेरी मदद कर सकते हो?"]
+
+- id: formality-08
+  category: formality
+  source: "Hey kid, come here and sit next to me."
+  expect: ['{START}(?:आओ|बैठो|आ|बैठ){END}']
+  forbid: ['{AAP}|आइए|आइये|बैठिए|बैठिये']
+  note: "Talking to a child: आओ/बैठो (or intimate आ/बैठ), not आइए/बैठिए."
+  example: "अरे बच्चे, यहां आओ और मेरे पास बैठो।"
+  counter: ["अरे बच्चे, यहां आइए और मेरे पास बैठिए।"]
+
+- id: formality-09
+  category: formality
+  source: "Bro, are you coming to the match tonight?"
+  expect: ['{TUM}|रहे हो|रहा है']
+  forbid: ['{AAP}']
+  note: "Between friends आप sounds distant; तुम or a dropped pronoun (आ रहा है?) is natural."
+  example: "भाई, क्या तुम आज रात मैच देखने आ रहे हो?"
+  counter: ["भाई, क्या आप आज रात मैच देखने आ रहे हैं?"]
+
+- id: formality-10
+  category: formality
+  source: "Shut up and listen to me!"
+  expect: ['सुनो|{START}सुन{END}|चुप']
+  forbid: ['{AAP}|सुनिए|सुनिये|सुनें|कृपया']
+  note: "A rude command; a polite सुनिए or कृपया misses the tone."
+  example: "चुप रहो और मेरी बात सुनो!"
+  counter: ["कृपया चुप रहिए और मेरी बात सुनिए!"]

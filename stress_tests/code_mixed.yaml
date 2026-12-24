@@ -1,0 +1,62 @@
+# Hinglish: romanised Hindi mixed with English words, as people actually type. The output should
+# be Devanagari Hindi with the meaning intact. English loanwords in Devanagari (मीटिंग, फोन) are
+# fine; leaving the input in Latin script fails the generic `script` check.
+
+- id: code-mixed-01
+  category: code_mixed
+  source: "Kal meeting hai, please time pe aana."
+  expect: ['{START}कल{END}', 'मीटिंग|बैठक', 'समय|टाइम|वक़्त|वक्त']
+  example: "कल मीटिंग है, कृपया समय पर आना।"
+  counter: ["कल मिलना है, कृपया समय पर आना।", "Kal meeting hai, please time pe aana."]
+
+- id: code-mixed-02
+  category: code_mixed
+  source: "Mujhe ek chai aur do samose chahiye."
+  expect: ['चाय', 'समोस', '{START}दो{END}', 'चाहिए|चाहिये']
+  note: "'do' is the Hindi number two here, not the English verb."
+  example: "मुझे एक चाय और दो समोसे चाहिए।"
+  counter: ["मुझे एक चाय और समोसे करने चाहिए।"]
+
+- id: code-mixed-03
+  category: code_mixed
+  source: "Bhai, mera phone charge nahi ho raha."
+  expect: ['भाई|भैया', 'फ़ोन|फोन', 'चार्ज', 'नहीं']
+  example: "भाई, मेरा फोन चार्ज नहीं हो रहा।"
+  counter: ["भाई, मेरा फोन चार्ज हो रहा है।"]
+
+- id: code-mixed-04
+  category: code_mixed
+  source: "Exam ki date postpone ho gayi hai."
+  expect: ['परीक्षा|एग्ज़ाम|एग्जाम|इम्तिहान', 'तारीख|तिथि|डेट', 'स्थगित|टल|आगे|पोस्टपोन']
+  example: "परीक्षा की तारीख आगे बढ़ा दी गई है।"
+  counter: ["परीक्षा की तारीख आ गई है।"]
+
+- id: code-mixed-05
+  category: code_mixed
+  source: "Aaj office mein bahut kaam hai."
+  expect: ['आज', 'ऑफिस|दफ्तर|दफ़्तर|कार्यालय', '{START}काम{END}']
+  example: "आज ऑफिस में बहुत काम है।"
+  counter: ["आज ऑफिस में बहुत आराम है।"]
+
+- id: code-mixed-06
+  category: code_mixed
+  source: "Tum kahan ho? Main kab se wait kar raha hoon."
+  expect: ['{TUM}', 'कहां', 'इंतज़ार|इंतजार|प्रतीक्षा|वेट']
+  forbid: ['{AAP}']
+  note: "The input already chose तुम; the output should keep it."
+  example: "तुम कहां हो? मैं कब से इंतज़ार कर रहा हूं।"
+  counter: ["आप कहां हैं? मैं कब से इंतज़ार कर रहा हूं।"]
+
+- id: code-mixed-07
+  category: code_mixed
+  source: "Weekend pe movie dekhne chalein?"
+  expect: ['फ़िल्म|फिल्म|मूवी|सिनेमा|पिक्चर', 'वीकेंड|सप्ताहांत|शनिवार|रविवार|छुट्टी']
+  example: "वीकेंड पर फिल्म देखने चलें?"
+  counter: ["वीकेंड पर खेलने चलें?"]
+
+- id: code-mixed-08
+  category: code_mixed
+  source: "Yaar, mujhe kal ki class ke notes bhej do."
+  expect: ['यार|दोस्त', 'नोट्स|नोट', 'भेज']
+  example: "यार, मुझे कल की क्लास के नोट्स भेज दो।"
+  counter: ["यार, मुझे कल की क्लास के नोट्स दिखा दो।"]

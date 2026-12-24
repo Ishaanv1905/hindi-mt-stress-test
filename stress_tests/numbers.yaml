@@ -1,0 +1,93 @@
+# Numbers, dates and times. The generic `numbers` check does most of the work: every digit run in
+# the source must appear in the output (Devanagari digits and grouping commas are handled). The
+# patterns below cover what digits cannot: month and day names, am/pm, signs and units.
+# No case here needs the digits to change in a correct translation (e.g. "1.2 million" → "12 लाख").
+
+- id: numbers-01
+  category: numbers
+  source: "The train leaves at 7:45 pm on 12 March."
+  expect: ['मार्च', 'शाम|रात|pm|अपराह्न']
+  example: "ट्रेन 12 मार्च को शाम 7:45 बजे रवाना होती है।"
+  counter: ["ट्रेन 12 मार्च को सुबह 7:45 बजे रवाना होती है।", "ट्रेन 21 मार्च को शाम 7:45 बजे रवाना होती है।"]
+
+- id: numbers-02
+  category: numbers
+  source: "The temperature dropped to -5 degrees."
+  expect: ['माइनस|शून्य से|-5|−5']
+  note: "The minus sign is easy to drop, which flips the meaning."
+  example: "तापमान गिरकर -5 डिग्री हो गया।"
+  counter: ["तापमान गिरकर 5 डिग्री हो गया।"]
+
+- id: numbers-03
+  category: numbers
+  source: "The meeting has been moved from Tuesday to Thursday."
+  expect: ['मंगलवार', 'गुरुवार|बृहस्पतिवार|वीरवार']
+  example: "बैठक मंगलवार से गुरुवार कर दी गई है।"
+  counter: ["बैठक मंगलवार से शुक्रवार कर दी गई है।"]
+
+- id: numbers-04
+  category: numbers
+  source: "I need 500 grams of sugar, not 50."
+  expect: ['ग्राम']
+  example: "मुझे 500 ग्राम चीनी चाहिए, 50 नहीं।"
+  counter: ["मुझे 500 ग्राम चीनी चाहिए।"]
+
+- id: numbers-05
+  category: numbers
+  source: "The flat costs 45,00,000 rupees."
+  expect: ['रुपये|रुपए|रु\.|₹']
+  note: "Indian digit grouping (lakhs)."
+  example: "इस फ्लैट की कीमत 45,00,000 रुपये है।"
+  counter: ["इस फ्लैट की कीमत 4,50,000 रुपये है।"]
+
+- id: numbers-06
+  category: numbers
+  source: "Call me at 9876543210."
+  example: "मुझे 9876543210 पर फोन करो।"
+  counter: ["मुझे 987654321 पर फोन करो।"]
+
+- id: numbers-07
+  category: numbers
+  source: "The shop is open from 9 am to 6 pm."
+  expect: ['सुबह|पूर्वाह्न|am', 'शाम|अपराह्न|pm']
+  example: "दुकान सुबह 9 बजे से शाम 6 बजे तक खुली रहती है।"
+  counter: ["दुकान सुबह 9 बजे से सुबह 6 बजे तक खुली रहती है।"]
+
+- id: numbers-08
+  category: numbers
+  source: "She scored 98.5% in her exams."
+  expect: ['प्रतिशत|%']
+  example: "उसने अपनी परीक्षा में 98.5% अंक प्राप्त किए।"
+  counter: ["उसने अपनी परीक्षा में 98% अंक प्राप्त किए।"]
+
+- id: numbers-09
+  category: numbers
+  source: "The population of the town is 3,800."
+  example: "शहर की आबादी 3,800 है।"
+  counter: ["शहर की आबादी 38,000 है।"]
+
+- id: numbers-10
+  category: numbers
+  source: "My flight number is AI 302 and it departs at 06:15."
+  example: "मेरी फ्लाइट का नंबर AI 302 है और यह 06:15 पर रवाना होती है।"
+  counter: ["मेरी फ्लाइट का नंबर AI 320 है और यह 06:15 पर रवाना होती है।"]
+
+- id: numbers-11
+  category: numbers
+  source: "The bill came to Rs. 1,250, and I paid with a 2,000 note."
+  example: "बिल 1,250 रुपये का आया, और मैंने 2,000 का नोट दिया।"
+  counter: ["बिल 1,520 रुपये का आया, और मैंने 2,000 का नोट दिया।"]
+
+- id: numbers-12
+  category: numbers
+  source: "Room 204 is on the second floor."
+  expect: ['दूसरी|दूसरे|{START}2{END}']
+  example: "कमरा 204 दूसरी मंज़िल पर है।"
+  counter: ["कमरा 204 तीसरी मंज़िल पर है।"]
+
+- id: numbers-13
+  category: numbers
+  source: "Only 3 of the 12 students passed."
+  expect: ['केवल|सिर्फ|मात्र|{START}ही{END}']
+  example: "12 में से केवल 3 छात्र पास हुए।"
+  counter: ["केवल 3 छात्र पास हुए।", "12 में से 3 छात्र पास हुए।"]

@@ -1,0 +1,128 @@
+# Word sense. Each pair uses the same English word in two senses; the context decides which
+# Hindi word is right. A system that always picks the most common sense fails one side.
+
+- id: word-sense-01a
+  category: word_sense
+  pair: ws01
+  source: "I deposited the money in the bank."
+  expect: ['बैंक']
+  forbid: ['किनारे|किनारा|{START}तट']
+  example: "मैंने पैसे बैंक में जमा किए।"
+  counter: ["मैंने पैसे नदी के किनारे जमा किए।"]
+
+- id: word-sense-01b
+  category: word_sense
+  pair: ws01
+  source: "We had a picnic on the bank of the river."
+  expect: ['किनारे|किनारा|{START}तट']
+  forbid: ['बैंक']
+  example: "हमने नदी के किनारे पिकनिक मनाई।"
+  counter: ["हमने नदी के बैंक पर पिकनिक मनाई।"]
+
+- id: word-sense-02a
+  category: word_sense
+  pair: ws02
+  source: "A bat flew out of the cave."
+  expect: ['चमगादड़']
+  forbid: ['बल्ल|{START}बैट']
+  example: "गुफा से एक चमगादड़ उड़कर बाहर निकला।"
+  counter: ["गुफा से एक बल्ला उड़कर बाहर निकला।"]
+
+- id: word-sense-02b
+  category: word_sense
+  pair: ws02
+  source: "He hit the ball with his new bat."
+  expect: ['बल्ल|{START}बैट']
+  forbid: ['चमगादड़']
+  example: "उसने अपने नए बल्ले से गेंद मारी।"
+  counter: ["उसने अपने नए चमगादड़ से गेंद मारी।"]
+
+- id: word-sense-03a
+  category: word_sense
+  pair: ws03
+  source: "This bag is very light."
+  expect: ['हल्क|हलक']
+  forbid: ['रोशनी|प्रकाश|लाइट|बत्ती']
+  example: "यह बैग बहुत हल्का है।"
+  counter: ["यह बैग बहुत रोशनी है।"]
+
+- id: word-sense-03b
+  category: word_sense
+  pair: ws03
+  source: "Please turn off the light."
+  expect: ['लाइट|बत्ती|बिजली|रोशनी']
+  forbid: ['हल्क|हलक']
+  example: "कृपया लाइट बंद कर दीजिए।"
+  counter: ["कृपया हल्का बंद कर दीजिए।"]
+
+- id: word-sense-04a
+  category: word_sense
+  pair: ws04
+  source: "We watched the cricket match on TV."
+  expect: ['मैच|मुकाबल']
+  forbid: ['माचिस|तीली']
+  example: "हमने टीवी पर क्रिकेट मैच देखा।"
+  counter: ["हमने टीवी पर क्रिकेट माचिस देखी।"]
+
+- id: word-sense-04b
+  category: word_sense
+  pair: ws04
+  source: "He lit the candle with a match."
+  expect: ['माचिस|तीली']
+  forbid: ['मैच|मुकाबल']
+  example: "उसने माचिस से मोमबत्ती जलाई।"
+  counter: ["उसने मैच से मोमबत्ती जलाई।"]
+
+- id: word-sense-05a
+  category: word_sense
+  pair: ws05
+  source: "They left the office at six."
+  expect: ['निकल|{START}चले|{START}गए{END}|छोड़']
+  forbid: ['बाएं|बायें|बाईं|बायीं|लेफ्ट']
+  example: "वे छह बजे दफ्तर से निकल गए।"
+  counter: ["वे छह बजे दफ्तर के बाईं ओर थे।"]
+
+- id: word-sense-05b
+  category: word_sense
+  pair: ws05
+  source: "Turn left at the next signal."
+  expect: ['बाएं|बायें|बाईं|बायीं|बाई ओर|लेफ्ट']
+  forbid: ['छोड़|{START}चले गए|{START}निकल']
+  example: "अगले सिग्नल पर बाएं मुड़ें।"
+  counter: ["अगले सिग्नल पर छोड़ दें।"]
+
+- id: word-sense-06a
+  category: word_sense
+  pair: ws06
+  source: "The spring in this pen is broken."
+  expect: ['स्प्रिंग|कमानी']
+  forbid: ['वसंत|बसंत|झरना|झरने']
+  example: "इस पेन की स्प्रिंग टूट गई है।"
+  counter: ["इस पेन का वसंत टूट गया है।"]
+
+- id: word-sense-06b
+  category: word_sense
+  pair: ws06
+  source: "Flowers bloom in spring."
+  expect: ['वसंत|बसंत']
+  forbid: ['स्प्रिंग|कमानी']
+  example: "वसंत में फूल खिलते हैं।"
+  counter: ["स्प्रिंग में फूल खिलते हैं।"]
+
+- id: word-sense-07a
+  category: word_sense
+  pair: ws07
+  source: "What is the date today?"
+  expect: ['तारीख|तारीख़|तिथि|दिनांक|डेट']
+  forbid: ['खजूर']
+  example: "आज क्या तारीख है?"
+  counter: ["आज खजूर क्या है?"]
+
+- id: word-sense-07b
+  category: word_sense
+  pair: ws07
+  source: "Dates are a sweet fruit."
+  expect: ['खजूर']
+  forbid: ['तारीख|तारीख़|तिथि|दिनांक']
+  example: "खजूर एक मीठा फल है।"
+  counter: ["तारीखें एक मीठा फल हैं।"]

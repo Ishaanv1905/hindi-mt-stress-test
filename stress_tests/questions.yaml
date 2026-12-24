@@ -1,0 +1,45 @@
+# Questions. The output must stay a question: keep the question word (कहां, किसने, क्यों…) and
+# the question mark, rather than turning it into a statement.
+
+- id: questions-01
+  category: questions
+  source: "Where is the nearest hospital?"
+  expect: ['कहां', 'अस्पताल|हॉस्पिटल', '\?']
+  example: "सबसे नज़दीकी अस्पताल कहां है?"
+  counter: ["सबसे नज़दीकी अस्पताल यहां है।"]
+
+- id: questions-02
+  category: questions
+  source: "Who left the door open?"
+  expect: ['किसने|कौन', '\?']
+  example: "दरवाज़ा किसने खुला छोड़ा?"
+  counter: ["उसने दरवाज़ा खुला छोड़ा।"]
+
+- id: questions-03
+  category: questions
+  source: "Why are you late?"
+  expect: ['क्यों', '\?']
+  example: "तुम देर से क्यों आए?"
+  counter: ["तुम देर से आए।"]
+
+- id: questions-04
+  category: questions
+  source: "How much does this shirt cost?"
+  expect: ['कितन|क्या कीमत|क्या दाम', '\?']
+  example: "यह शर्ट कितने की है?"
+  counter: ["यह शर्ट बहुत महंगी है।"]
+
+- id: questions-05
+  category: questions
+  source: "Did you finish your homework?"
+  expect: ['पूरा|खत्म|ख़त्म|कर लिया|समाप्त', '\?']
+  note: "A yes/no question: क्या is optional in Hindi, so only the question mark is required."
+  example: "क्या तुमने अपना होमवर्क पूरा कर लिया?"
+  counter: ["तुमने अपना होमवर्क पूरा कर लिया।"]
+
+- id: questions-06
+  category: questions
+  source: "Which bus goes to the airport?"
+  expect: ['कौन सी|कौनसी|कौन-सी|{START}किस', 'हवाई अड्डे|हवाई अड्डा|हवाईअड्डे|एयरपोर्ट', '\?']
+  example: "कौन सी बस हवाई अड्डे जाती है?"
+  counter: ["यह बस हवाई अड्डे जाती है।"]

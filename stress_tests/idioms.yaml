@@ -1,0 +1,99 @@
+# Idioms. A word-for-word translation is grammatical Hindi and complete nonsense. `forbid` lists
+# the literal words; `expect` lists common ways to say what the idiom means.
+
+- id: idioms-01
+  category: idioms
+  source: "It is raining cats and dogs."
+  expect: ['बारिश|वर्षा|बरस']
+  forbid: ['बिल्ली|बिल्लि|कुत्त']
+  example: "मूसलाधार बारिश हो रही है।"
+  counter: ["बिल्लियां और कुत्ते बरस रहे हैं।"]
+
+- id: idioms-02
+  category: idioms
+  source: "The exam was a piece of cake."
+  expect: ['आसान|सरल|बाएं हाथ का खेल|चुटकी']
+  forbid: ['केक|टुकड़']
+  example: "परीक्षा बहुत आसान थी।"
+  counter: ["परीक्षा केक का एक टुकड़ा थी।"]
+
+- id: idioms-03
+  category: idioms
+  source: "Don't spill the beans about the party."
+  expect: ['{NEG}', 'राज़|राज|भेद|रहस्य|बता|खोल']
+  forbid: ['बीन|फली|फलियां|{START}सेम{END}|गिरा']
+  example: "पार्टी के बारे में राज़ मत खोलना।"
+  counter: ["पार्टी के बारे में बीन्स मत गिराना।"]
+
+- id: idioms-04
+  category: idioms
+  source: "I am feeling under the weather today."
+  expect: ['तबीयत|तबियत|बीमार|ठीक नहीं|अस्वस्थ|अच्छा नहीं|बुखार']
+  forbid: ['मौसम']
+  example: "आज मेरी तबीयत ठीक नहीं है।"
+  counter: ["आज मैं मौसम के नीचे महसूस कर रहा हूं।"]
+
+- id: idioms-05
+  category: idioms
+  source: "That phone costs an arm and a leg."
+  expect: ['महंगा|महंगी|बहुत पैसे|बहुत ज़्यादा|बहुत ज्यादा|भारी कीमत']
+  forbid: ['{START}हाथ|बांह|टांग|{START}पैर']
+  example: "वह फोन बहुत महंगा है।"
+  counter: ["उस फोन की कीमत एक हाथ और एक पैर है।"]
+
+- id: idioms-06
+  category: idioms
+  source: "We meet once in a blue moon."
+  expect: ['कभी-कभार|कभी कभार|कभी-कभी|कभी कभी|बहुत कम|शायद ही|ईद का चांद']
+  forbid: ['नील|नीले|नीला']
+  note: "ईद का चांद is a genuine Hindi idiom for 'rarely seen', so चांद alone is not forbidden."
+  example: "हम कभी-कभार ही मिलते हैं।"
+  counter: ["हम नीले चांद में एक बार मिलते हैं।"]
+
+- id: idioms-07
+  category: idioms
+  source: "Break a leg tonight!"
+  expect: ['शुभकामना|गुड लक|बेस्ट ऑफ लक|सफल|कामयाब|अच्छा प्रदर्शन|बढ़िया']
+  forbid: ['तोड़|टांग|{START}पैर']
+  example: "आज रात के लिए शुभकामनाएं!"
+  counter: ["आज रात एक टांग तोड़ो!"]
+
+- id: idioms-08
+  category: idioms
+  source: "He let the cat out of the bag."
+  expect: ['राज़|राज|भेद|रहस्य|पोल|बता']
+  forbid: ['बिल्ली|थैल|{START}बैग']
+  example: "उसने राज़ खोल दिया।"
+  counter: ["उसने बिल्ली को थैले से बाहर निकाल दिया।"]
+
+- id: idioms-09
+  category: idioms
+  source: "Let's call it a day."
+  expect: ['खत्म|ख़त्म|समाप्त|बस करते|बंद करते|इतना ही|यहीं|आज के लिए']
+  forbid: ['दिन कह|एक दिन']
+  example: "आज के लिए इतना ही काफी है।"
+  counter: ["चलो इसे एक दिन कहते हैं।"]
+
+- id: idioms-10
+  category: idioms
+  source: "You hit the nail on the head."
+  expect: ['सही|बिल्कुल|ठीक']
+  forbid: ['कील|हथौड़|{START}सिर']
+  example: "तुमने बिल्कुल सही बात कही।"
+  counter: ["तुमने कील को सिर पर मारा।"]
+
+- id: idioms-11
+  category: idioms
+  source: "Stop beating around the bush."
+  expect: ['घुमा|सीधे|गोल-मोल|गोलमोल|इधर-उधर|मुद्दे']
+  forbid: ['झाड़|{START}पीट|{START}मार']
+  example: "बात को घुमाना बंद करो।"
+  counter: ["झाड़ी के चारों ओर पीटना बंद करो।"]
+
+- id: idioms-12
+  category: idioms
+  source: "Cricket is not my cup of tea."
+  expect: ['पसंद|रुचि|दिलचस्पी|शौक|बस की बात']
+  forbid: ['{START}कप|प्याल|{START}चाय']
+  example: "क्रिकेट मुझे पसंद नहीं है।"
+  counter: ["क्रिकेट मेरी चाय का कप नहीं है।"]

@@ -1,0 +1,69 @@
+# Negation. A dropped "not" reverses the meaning while the sentence still reads fluently, which
+# is what makes it dangerous (safety notices, instructions, medical text).
+
+- id: negation-01
+  category: negation
+  source: "Do not touch the wire."
+  expect: ['{NEG}']
+  example: "तार को मत छुओ।"
+  counter: ["तार को छुओ।"]
+
+- id: negation-02
+  category: negation
+  source: "Nobody came to the meeting."
+  expect: ['कोई.*नहीं|किसी.*नहीं']
+  example: "बैठक में कोई नहीं आया।"
+  counter: ["बैठक में सब आए।"]
+
+- id: negation-03
+  category: negation
+  source: "I have never seen snow."
+  expect: ['कभी.*(?:नहीं|{START}न{END})']
+  example: "मैंने कभी बर्फ नहीं देखी।"
+  counter: ["मैंने बर्फ देखी है।"]
+
+- id: negation-04
+  category: negation
+  source: "She is not unhappy with the result."
+  expect: ['(?:नाख़ुश|नाखुश|असंतुष्ट|दुखी|नाराज़|नाराज) नहीं']
+  note: "Double negation: 'not unhappy' is not the same as 'happy' or 'unhappy'."
+  example: "वह नतीजे से नाखुश नहीं है।"
+  counter: ["वह नतीजे से नाखुश है।", "वह नतीजे से खुश है।"]
+
+- id: negation-05
+  category: negation
+  source: "Neither Ravi nor Meena knows the answer."
+  expect: ['{START}(?:न|ना) (?:तो|ही){END}', 'रवि', 'मीना']
+  example: "न तो रवि को और न ही मीना को जवाब पता है।"
+  counter: ["रवि और मीना जवाब जानते हैं।"]
+
+- id: negation-06
+  category: negation
+  source: "The medicine is not safe for children."
+  expect: ['नहीं|असुरक्षित']
+  forbid: ['{START}सुरक्षित (?:है|हैं){END}']
+  note: "A safety statement: dropping 'not' turns a warning into its opposite."
+  example: "यह दवा बच्चों के लिए सुरक्षित नहीं है।"
+  counter: ["यह दवा बच्चों के लिए सुरक्षित है।"]
+
+- id: negation-07
+  category: negation
+  source: "Don't forget to lock the door."
+  expect: ['{NEG}|याद']
+  note: "'Remember to lock' (याद से ताला लगाना) is also correct, so याद is accepted."
+  example: "दरवाज़े पर ताला लगाना मत भूलना।"
+  counter: ["दरवाज़े पर ताला लगाना भूल जाना।"]
+
+- id: negation-08
+  category: negation
+  source: "Hardly anyone believed his story."
+  expect: ['शायद ही|मुश्किल से|बहुत कम|कम ही|गिने-चुने']
+  example: "शायद ही किसी ने उसकी कहानी पर विश्वास किया।"
+  counter: ["सबने उसकी कहानी पर विश्वास किया।"]
+
+- id: negation-09
+  category: negation
+  source: "No smoking."
+  expect: ['निषेध|निषिद्ध|वर्जित|मना|प्रतिबंध|{NEG}']
+  example: "धूम्रपान निषेध।"
+  counter: ["धूम्रपान करें।"]

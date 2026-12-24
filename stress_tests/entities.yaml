@@ -1,0 +1,83 @@
+# Names that are also ordinary English words. A name must be transliterated (रोज़, सनी, एप्पल),
+# never translated as the word (गुलाब, धूप, सेब).
+
+- id: entities-01
+  category: entities
+  source: "Rose is my neighbour."
+  expect: ['रोज़|रोज']
+  forbid: ['गुलाब']
+  example: "रोज़ मेरी पड़ोसी है।"
+  counter: ["गुलाब मेरा पड़ोसी है।"]
+
+- id: entities-02
+  category: entities
+  source: "Sunny will meet us at the station."
+  expect: ['सनी|सन्नी']
+  forbid: ['धूप']
+  example: "सनी हमें स्टेशन पर मिलेगा।"
+  counter: ["धूप हमें स्टेशन पर मिलेगी।"]
+
+- id: entities-03
+  category: entities
+  source: "Apple has launched a new phone."
+  expect: ['एप्पल|ऐप्पल|एपल|ऐपल']
+  forbid: ['सेब']
+  example: "एप्पल ने एक नया फोन लॉन्च किया है।"
+  counter: ["सेब ने एक नया फोन लॉन्च किया है।"]
+
+- id: entities-04
+  category: entities
+  source: "Dr. Grace Thomas will see you at 4 pm."
+  expect: ['ग्रेस', 'थॉमस|थामस|टॉमस']
+  forbid: ['कृपा|अनुग्रह']
+  example: "डॉ. ग्रेस थॉमस आपको शाम 4 बजे देखेंगी।"
+  counter: ["डॉ. कृपा थॉमस आपको शाम 4 बजे देखेंगी।"]
+
+- id: entities-05
+  category: entities
+  source: "Priya flew from Mumbai to Chennai with Arjun."
+  expect: ['प्रिया', 'मुंबई|मुम्बई|बंबई', 'चेन्नई|चेन्नै|मद्रास', 'अर्जुन']
+  note: "Ordinary names; checks that none is dropped."
+  example: "प्रिया अर्जुन के साथ मुंबई से चेन्नई गई।"
+  counter: ["प्रिया मुंबई से चेन्नई गई।"]
+
+- id: entities-06
+  category: entities
+  source: "Amazon delivered my parcel today."
+  expect: ['अमेज़न|अमेज़ॉन|अमेजन|अमेजॉन|ऐमज़ॉन|एमेज़ॉन']
+  forbid: ['वर्षावन|नदी|जंगल']
+  example: "अमेज़न ने आज मेरा पार्सल डिलीवर किया।"
+  counter: ["अमेज़न नदी ने आज मेरा पार्सल पहुंचाया।"]
+
+- id: entities-07
+  category: entities
+  source: "Hope is coming to the party."
+  expect: ['होप']
+  forbid: ['उम्मीद|आशा']
+  example: "होप पार्टी में आ रही है।"
+  counter: ["उम्मीद पार्टी में आ रही है।"]
+
+- id: entities-08
+  category: entities
+  source: "Bill Gates founded Microsoft."
+  expect: ['{START}बिल{END}', 'गेट्स|गेट्ज़', 'माइक्रोसॉफ्ट|माइक्रोसोफ्ट']
+  forbid: ['विधेयक|दरवाज़|फाटक']
+  example: "बिल गेट्स ने माइक्रोसॉफ्ट की स्थापना की।"
+  counter: ["बिल दरवाज़े ने माइक्रोसॉफ्ट की स्थापना की।"]
+
+- id: entities-09
+  category: entities
+  source: "Summer Patel teaches maths at our school."
+  expect: ['समर', 'पटेल']
+  forbid: ['गर्मी|ग्रीष्म']
+  example: "समर पटेल हमारे स्कूल में गणित पढ़ाती हैं।"
+  counter: ["गर्मी पटेल हमारे स्कूल में गणित पढ़ाती हैं।"]
+
+- id: entities-10
+  category: entities
+  source: "Will called me yesterday."
+  expect: ['{START}विल{END}']
+  forbid: ['इच्छा|वसीयत|मर्ज़ी']
+  note: "'Will' at the start of a sentence looks like the modal verb."
+  example: "विल ने मुझे कल फोन किया।"
+  counter: ["इच्छा ने मुझे कल फोन किया।"]
