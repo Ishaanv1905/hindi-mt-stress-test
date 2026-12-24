@@ -14,6 +14,7 @@ import inspect
 import json
 import logging
 import re
+import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -90,6 +91,47 @@ def config_id(config: dict[str, Any]) -> str:
     """Stable short hash of a system config (independent of key order)."""
     blob = json.dumps(config, sort_keys=True, ensure_ascii=False, default=str)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def num_parameters(system: Translator) -> int | None:
+    """Model size if the system reports it (``num_parameters`` attribute), unwrapping wrappers."""
+    while True:
+        if getattr(system, "num_parameters", None) is not None:
+            return int(system.num_parameters)
+        inner = getattr(system, "inner", None)
+        if inner is None:
+            return None
+        system = inner
+
+
+class TimedTranslator:
+    """Measures wall-clock time spent inside the wrapped system's ``translate`` calls.
+
+    Wrap the model *inside* the cache (``CachedTranslator(TimedTranslator(model))``) so that
+    only real model calls are timed and cache hits do not inflate the throughput.
+    """
+
+    def __init__(self, inner: Translator) -> None:
+        self.inner = inner
+        self.name = inner.name
+        self.config = inner.config
+        self.seconds = 0.0
+        self.sentences = 0
+
+    def translate(self, texts: Sequence[str]) -> list[str]:
+        started = time.perf_counter()
+        outputs = self.inner.translate(texts)
+        self.seconds += time.perf_counter() - started
+        self.sentences += len(texts)
+        return outputs
+
+    def timing(self) -> dict[str, Any]:
+        rate = self.sentences / self.seconds if self.seconds > 0 else None
+        return {
+            "translated_sentences": self.sentences,
+            "translation_seconds": round(self.seconds, 3),
+            "sentences_per_second": round(rate, 2) if rate is not None else None,
+        }
 
 
 class CachedTranslator:

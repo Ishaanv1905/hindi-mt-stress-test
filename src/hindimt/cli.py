@@ -14,12 +14,23 @@ from typing import Any
 
 import hindimt
 from hindimt.checks import run_case_checks, run_generic_checks
+from hindimt.corpus import build_corpus_results, compare_runs, load_results, translate_pairs
+from hindimt.data import load_pairs, sample_pairs
+from hindimt.metrics import DEFAULT_RESAMPLES, DEFAULT_SEED, METRICS
 from hindimt.suite import CATEGORIES, SuiteError, build_results, load_cases, run_suite
-from hindimt.systems import CachedTranslator, Translator, available_systems, get_system
+from hindimt.systems import (
+    CachedTranslator,
+    TimedTranslator,
+    Translator,
+    available_systems,
+    get_system,
+    num_parameters,
+)
 
 DEFAULT_CASES = Path("stress_tests")
 DEFAULT_CACHE = Path(".cache/translations")
-DEFAULT_STRESS_DIR = Path("results/stress")
+DEFAULT_RESULTS = Path("results")
+DEFAULT_DATA = "iitb-test"
 PROMPTS = ("basic", "guided")
 
 
@@ -27,9 +38,32 @@ def _system_options(args: argparse.Namespace) -> dict[str, Any]:
     return {"prompt": args.prompt} if getattr(args, "prompt", None) else {}
 
 
-def _build_system(args: argparse.Namespace, *, cache: bool) -> Translator:
-    system = get_system(args.system, **_system_options(args))
-    return CachedTranslator(system, args.cache_dir) if cache else system
+def _build_system(args: argparse.Namespace, *, cache: bool) -> tuple[Translator, TimedTranslator]:
+    """The system to run, plus the timer around the model itself (inside any cache)."""
+    timed = TimedTranslator(get_system(args.system, **_system_options(args)))
+    return (CachedTranslator(timed, args.cache_dir) if cache else timed), timed
+
+
+def _label(args: argparse.Namespace) -> str:
+    """Run label: system name plus prompt variant, e.g. ``qwen2.5-1.5b-guided``."""
+    stem = args.system + (f"-{args.prompt}" if getattr(args, "prompt", None) else "")
+    return re.sub(r"[^A-Za-z0-9_.+-]+", "_", stem)
+
+
+def _run_extra(system: Translator, timed: TimedTranslator, batch_size: int) -> dict[str, Any]:
+    extra: dict[str, Any] = {"batch_size": batch_size, **timed.timing()}
+    params = num_parameters(system)
+    if params is not None:
+        extra["num_parameters"] = params
+    if isinstance(system, CachedTranslator):
+        extra["cache"] = {"hits": system.hits, "misses": system.misses}
+    return extra
+
+
+def _write_json(payload: dict[str, Any], out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    out.write_text(text, encoding="utf-8", newline="\n")
 
 
 def _print_checks(results) -> None:
@@ -48,7 +82,7 @@ def cmd_systems(args: argparse.Namespace) -> int:
 
 
 def cmd_translate(args: argparse.Namespace) -> int:
-    system = _build_system(args, cache=False)
+    system, _ = _build_system(args, cache=False)
     for output in system.translate(args.text):
         print(output)
     return 0
@@ -75,25 +109,17 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 0
 
 
-def _default_out(args: argparse.Namespace) -> Path:
-    stem = args.system + (f"-{args.prompt}" if args.prompt else "")
-    return DEFAULT_STRESS_DIR / f"{re.sub(r'[^A-Za-z0-9_.-]+', '_', stem)}.json"
-
-
 def cmd_stress(args: argparse.Namespace) -> int:
     cases = load_cases(args.cases)
-    system = _build_system(args, cache=not args.no_cache)
+    system, timed = _build_system(args, cache=not args.no_cache)
     started = time.perf_counter()
     results = run_suite(system, cases, batch_size=args.batch_size)
-    elapsed = time.perf_counter() - started
+    extra = _run_extra(system, timed, args.batch_size)
+    extra["elapsed_seconds"] = round(time.perf_counter() - started, 3)
 
-    extra: dict[str, Any] = {"elapsed_seconds": round(elapsed, 3), "batch_size": args.batch_size}
-    if isinstance(system, CachedTranslator):
-        extra["cache"] = {"hits": system.hits, "misses": system.misses}
-    payload = build_results(system, results, **extra)
-    out = Path(args.out) if args.out else _default_out(args)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    payload = {"label": _label(args), **build_results(system, results, **extra)}
+    out = args.out or DEFAULT_RESULTS / "stress" / f"{_label(args)}.json"
+    _write_json(payload, out)
 
     summary = payload["summary"]
     print(f"{system.name}: {summary['passed']}/{summary['cases']} cases passed")
@@ -106,6 +132,58 @@ def cmd_stress(args: argparse.Namespace) -> int:
     return 0
 
 
+def _fmt_ci(row: dict[str, float]) -> str:
+    return f"{row['score']:6.2f}  [{row['ci_low']:.2f}, {row['ci_high']:.2f}]"
+
+
+def cmd_corpus(args: argparse.Namespace) -> int:
+    pairs = sample_pairs(load_pairs(args.data), args.limit, seed=args.seed)
+    system, timed = _build_system(args, cache=not args.no_cache)
+    started = time.perf_counter()
+    hyps = translate_pairs(system, pairs, batch_size=args.batch_size)
+    extra = _run_extra(system, timed, args.batch_size)
+    extra["elapsed_seconds"] = round(time.perf_counter() - started, 3)
+
+    payload = build_corpus_results(
+        system,
+        pairs,
+        hyps,
+        dataset=str(args.data),
+        limit=args.limit,
+        seed=args.seed,
+        resamples=args.resamples,
+        **extra,
+    )
+    payload = {"label": _label(args), **payload}
+    out = args.out or DEFAULT_RESULTS / "corpus" / f"{_label(args)}.json"
+    _write_json(payload, out)
+
+    print(f"{system.name} on {len(pairs)} sentences of {args.data} (95% bootstrap CI):")
+    for name in METRICS:
+        print(f"  {name:<7} {_fmt_ci(payload['metrics'][name])}")
+    print(f"wrote {out}")
+    return 0
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    a, b = load_results(args.a), load_results(args.b)
+    result = compare_runs(a, b, args.data, resamples=args.resamples, seed=args.seed)
+    label_a, label_b = a.get("label", a["system"]), b.get("label", b["system"])
+    print(
+        f"{label_b} minus {label_a} on {result['sentences']} sentences (paired bootstrap, 95% CI):"
+    )
+    for name, row in result["metrics"].items():
+        verdict = "significant" if row["significant"] else "not significant"
+        print(
+            f"  {name:<7} {row['a']:6.2f} -> {row['b']:6.2f}  delta {row['delta']:+.2f}"
+            f"  [{row['ci_low']:+.2f}, {row['ci_high']:+.2f}]  {verdict}"
+        )
+    if args.out:
+        _write_json({"a": label_a, "b": label_b, **result}, args.out)
+        print(f"wrote {args.out}")
+    return 0
+
+
 # --- parser ---------------------------------------------------------------------------------
 
 
@@ -113,6 +191,15 @@ def _add_system_args(parser: argparse.ArgumentParser, *, prompt: bool = True) ->
     parser.add_argument("--system", "-s", required=True, help="registered system name")
     if prompt:
         parser.add_argument("--prompt", choices=PROMPTS, help="prompt variant (LLM systems)")
+
+
+def _add_run_args(parser: argparse.ArgumentParser, kind: str) -> None:
+    parser.add_argument(
+        "--out", type=Path, help=f"results JSON (default: results/{kind}/<label>.json)"
+    )
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE)
+    parser.add_argument("--no-cache", action="store_true", help="always call the system")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -146,11 +233,27 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("stress", help="run the stress suite against a system")
     _add_system_args(p)
     p.add_argument("--cases", nargs="+", default=[DEFAULT_CASES], type=Path)
-    p.add_argument("--out", type=Path, help="results JSON (default: results/stress/<system>.json)")
-    p.add_argument("--batch-size", type=int, default=16)
-    p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE)
-    p.add_argument("--no-cache", action="store_true", help="always call the system")
+    _add_run_args(p, "stress")
     p.set_defaults(func=cmd_stress)
+
+    p = sub.add_parser("corpus", help="BLEU/chrF/chrF++ with bootstrap CIs on a parallel test set")
+    _add_system_args(p)
+    p.add_argument("--data", default=DEFAULT_DATA, help="dataset name or JSONL path")
+    p.add_argument("--limit", type=int, help="score a seeded random subset of this size")
+    p.add_argument("--seed", type=int, default=DEFAULT_SEED, help="subset and bootstrap seed")
+    p.add_argument("--resamples", type=int, default=DEFAULT_RESAMPLES)
+    _add_run_args(p, "corpus")
+    p.set_defaults(func=cmd_corpus)
+
+    p = sub.add_parser("compare", help="paired bootstrap between two corpus runs (b minus a)")
+    p.add_argument("a", type=Path)
+    p.add_argument("b", type=Path)
+    p.add_argument("--data", default=DEFAULT_DATA, help="dataset the runs were scored on")
+    p.add_argument("--resamples", type=int, default=DEFAULT_RESAMPLES)
+    p.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    p.add_argument("--out", type=Path, help="also write the comparison as JSON")
+    p.set_defaults(func=cmd_compare)
+
     return parser
 
 
@@ -175,7 +278,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         for error in exc.errors:
             print(f"error: {error}", file=sys.stderr)
         return 1
-    except ValueError as exc:  # includes PatternError
+    except (ValueError, FileNotFoundError) as exc:  # ValueError includes PatternError
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

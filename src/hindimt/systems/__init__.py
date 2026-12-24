@@ -3,19 +3,23 @@
 from hindimt.systems.base import (
     CachedTranslator,
     SystemSpec,
+    TimedTranslator,
     Translator,
     available_systems,
     config_id,
     get_system,
+    num_parameters,
     register,
 )
 
 __all__ = [
     "CachedTranslator",
     "SystemSpec",
+    "TimedTranslator",
     "Translator",
     "available_systems",
     "config_id",
     "get_system",
+    "num_parameters",
     "register",
 ]
