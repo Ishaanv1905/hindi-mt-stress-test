@@ -1,0 +1,83 @@
+{
+  "label": "qwen2.5-1.5b-basic-t0.7",
+  "schema": 1,
+  "kind": "corpus",
+  "system": "qwen2.5-1.5b",
+  "config": {
+    "system": "qwen2.5-1.5b",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "prompt": "basic",
+    "prompt_version": "66ea1ef504b3",
+    "decoding": {
+      "strategy": "sample",
+      "max_new_tokens": 256,
+      "num_beams": 1,
+      "temperature": 0.7,
+      "top_k": 0,
+      "top_p": 1.0,
+      "seed": 42
+    },
+    "device": "cuda",
+    "dtype": "bfloat16"
+  },
+  "data": {
+    "dataset": "iitb-test",
+    "sentences": 500,
+    "limit": 500,
+    "sample_seed": 42,
+    "fingerprint": "683709d959c4e8dc"
+  },
+  "metrics": {
+    "bleu": {
+      "score": 1.640073793414146,
+      "ci_low": 1.2009685225210707,
+      "ci_high": 2.076387132360832
+    },
+    "chrf": {
+      "score": 20.135260534726577,
+      "ci_low": 19.605906131835866,
+      "ci_high": 20.715267324142275
+    },
+    "chrf++": {
+      "score": 18.010827508810458,
+      "ci_low": 17.488911666301103,
+      "ci_high": 18.582215867790485
+    }
+  },
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42,
+    "confidence": 0.95
+  },
+  "signatures": {
+    "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+    "chrf++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  "meta": {
+    "hindimt_version": "0.1.0",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "packages": {
+      "pyyaml": "6.0.3",
+      "sacrebleu": "2.6.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "sentencepiece": "0.2.2"
+    },
+    "created_utc": "2026-12-25T14:40:23+00:00",
+    "batch_size": 16,
+    "translated_sentences": 500,
+    "translation_seconds": 763.171,
+    "sentences_per_second": 0.66,
+    "num_parameters": 1543714304,
+    "capped_outputs": 19,
+    "cleaned_outputs": 17,
+    "cache": {
+      "hits": 0,
+      "misses": 500
+    },
+    "elapsed_seconds": 763.186
+  }
+}

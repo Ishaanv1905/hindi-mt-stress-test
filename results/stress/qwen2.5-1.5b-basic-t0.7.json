@@ -1,0 +1,5800 @@
+{
+  "label": "qwen2.5-1.5b-basic-t0.7",
+  "schema": 1,
+  "kind": "stress",
+  "system": "qwen2.5-1.5b",
+  "config": {
+    "system": "qwen2.5-1.5b",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "prompt": "basic",
+    "prompt_version": "66ea1ef504b3",
+    "decoding": {
+      "strategy": "sample",
+      "max_new_tokens": 256,
+      "num_beams": 1,
+      "temperature": 0.7,
+      "top_k": 0,
+      "top_p": 1.0,
+      "seed": 42
+    },
+    "device": "cuda",
+    "dtype": "bfloat16"
+  },
+  "meta": {
+    "hindimt_version": "0.1.0",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "packages": {
+      "pyyaml": "6.0.3",
+      "sacrebleu": "2.6.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "sentencepiece": "0.2.2"
+    },
+    "created_utc": "2026-12-25T14:27:29+00:00",
+    "batch_size": 16,
+    "translated_sentences": 126,
+    "translation_seconds": 91.483,
+    "sentences_per_second": 1.38,
+    "num_parameters": 1543714304,
+    "capped_outputs": 1,
+    "cleaned_outputs": 2,
+    "cache": {
+      "hits": 0,
+      "misses": 126
+    },
+    "elapsed_seconds": 91.496
+  },
+  "summary": {
+    "cases": 126,
+    "passed": 34,
+    "pass_rate": 0.2698,
+    "categories": {
+      "gender": {
+        "cases": 38,
+        "passed": 14,
+        "pass_rate": 0.3684
+      },
+      "formality": {
+        "cases": 10,
+        "passed": 5,
+        "pass_rate": 0.5
+      },
+      "numbers": {
+        "cases": 13,
+        "passed": 7,
+        "pass_rate": 0.5385
+      },
+      "negation": {
+        "cases": 9,
+        "passed": 3,
+        "pass_rate": 0.3333
+      },
+      "entities": {
+        "cases": 10,
+        "passed": 0,
+        "pass_rate": 0.0
+      },
+      "idioms": {
+        "cases": 12,
+        "passed": 0,
+        "pass_rate": 0.0
+      },
+      "word_sense": {
+        "cases": 14,
+        "passed": 1,
+        "pass_rate": 0.0714
+      },
+      "code_mixed": {
+        "cases": 8,
+        "passed": 0,
+        "pass_rate": 0.0
+      },
+      "questions": {
+        "cases": 6,
+        "passed": 3,
+        "pass_rate": 0.5
+      },
+      "robustness": {
+        "cases": 6,
+        "passed": 1,
+        "pass_rate": 0.1667
+      }
+    },
+    "pairs": {
+      "pairs": 26,
+      "both_passed": 4,
+      "pass_rate": 0.1538
+    },
+    "failures_by_check": {
+      "expect": 91,
+      "forbid": 5,
+      "length": 1,
+      "numbers": 2,
+      "script": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "code-mixed-01",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Kal meeting hai, please time pe aana.",
+      "output": "कल में मिहारी है, आपको समय पर आएं।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.14"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}कल{END}",
+          "passed": true,
+          "detail": "matched 'कल'"
+        },
+        {
+          "name": "expect:मीटिंग|बैठक",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:समय|टाइम|वक़्त|वक्त",
+          "passed": true,
+          "detail": "matched 'समय'"
+        }
+      ]
+    },
+    {
+      "id": "code-mixed-02",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Mujhe ek chai aur do samose chahiye.",
+      "output": "मुझे एक चाय और दो सोसे चाहिए।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:चाय",
+          "passed": true,
+          "detail": "matched 'चाय'"
+        },
+        {
+          "name": "expect:समोस",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:{START}दो{END}",
+          "passed": true,
+          "detail": "matched 'दो'"
+        },
+        {
+          "name": "expect:चाहिए|चाहिये",
+          "passed": true,
+          "detail": "matched 'चाहिए'"
+        }
+      ]
+    },
+    {
+      "id": "code-mixed-03",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Bhai, mera phone charge nahi ho raha.",
+      "output": "आपका मोनीपल कैश नहीं हो रहा.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.86"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:भाई|भैया",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:फ़ोन|फोन",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:चार्ज",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:नहीं",
+          "passed": true,
+          "detail": "matched 'नहीं'"
+        }
+      ]
+    },
+    {
+      "id": "code-mixed-04",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Exam ki date postpone ho gayi hai.",
+      "output": "आरेख की तिथि आगे बदल गई है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:परीक्षा|एग्ज़ाम|एग्जाम|इम्तिहान",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:तारीख|तिथि|डेट",
+          "passed": true,
+          "detail": "matched 'तिथि'"
+        },
+        {
+          "name": "expect:स्थगित|टल|टाल|आगे|पोस्टपोन",
+          "passed": true,
+          "detail": "matched 'आगे'"
+        }
+      ]
+    },
+    {
+      "id": "code-mixed-05",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Aaj office mein bahut kaam hai.",
+      "output": "आज कार्यकाल में बहुत काम है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:आज",
+          "passed": true,
+          "detail": "matched 'आज'"
+        },
+        {
+          "name": "expect:ऑफिस|दफ्तर|दफ़्तर|कार्यालय",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:{START}काम{END}",
+          "passed": true,
+          "detail": "matched 'काम'"
+        }
+      ]
+    },
+    {
+      "id": "code-mixed-06",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Tum kahan ho? Main kab se wait kar raha hoon.",
+      "output": "थुम कहने वाले पहले तुम कहने वाले कहे थे? मैं उस समय के लिए भी आगे रह रहा हूँ.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.90"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{TUM}",
+          "passed": true,
+          "detail": "matched 'तुम'"
+        },
+        {
+          "name": "expect:कहां",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:इंतज़ार|इंतजार|प्रतीक्षा|वेट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{AAP}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "code-mixed-07",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Weekend pe movie dekhne chalein?",
+      "output": "कवधे पर पाठांतर करने की इच्छा है?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.40"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:फ़िल्म|फिल्म|मूवी|सिनेमा|पिक्चर",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:वीकेंड|सप्ताहांत|शनिवार|रविवार|छुट्टी",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "code-mixed-08",
+      "category": "code_mixed",
+      "pair": null,
+      "source": "Yaar, mujhe kal ki class ke notes bhej do.",
+      "output": "यहाँ है, मैं आपसे कल की केस्ट नोट्स दे दो।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.11"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:यार|दोस्त",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:नोट्स|नोट",
+          "passed": true,
+          "detail": "matched 'नोट्स'"
+        },
+        {
+          "name": "expect:भेज",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "entities-01",
+      "category": "entities",
+      "pair": null,
+      "source": "Rose is my neighbour.",
+      "output": "रोस मेरा पड़ोसी है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:रोज़|रोज",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:गुलाब",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-02",
+      "category": "entities",
+      "pair": null,
+      "source": "Sunny will meet us at the station.",
+      "output": "सुंदर ने स्टेशन पर हमें पहुंचा।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.86"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:सनी|सन्नी",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:धूप",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-03",
+      "category": "entities",
+      "pair": null,
+      "source": "Apple has launched a new phone.",
+      "output": "आपला एउटा फोन लाइन करला गेला.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:एप्पल|ऐप्पल|एपल|ऐपल",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:सेब",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-04",
+      "category": "entities",
+      "pair": null,
+      "source": "Dr. Grace Thomas will see you at 4 pm.",
+      "output": "डॉ. ग्रीन थान्स्टोम रेंड आपको 4 बजे पास करेंगे.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:ग्रेस",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:थॉमस|थामस|टॉमस",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:कृपा|अनुग्रह",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-05",
+      "category": "entities",
+      "pair": null,
+      "source": "Priya flew from Mumbai to Chennai with Arjun.",
+      "output": "प्रिया मुंबई से चेन्नई जाने आयी थी और अरजून सहायक रही थी.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:प्रिया",
+          "passed": true,
+          "detail": "matched 'प्रिया'"
+        },
+        {
+          "name": "expect:मुंबई|मुम्बई|बंबई",
+          "passed": true,
+          "detail": "matched 'मुंबई'"
+        },
+        {
+          "name": "expect:चेन्नई|चेन्नै|मद्रास",
+          "passed": true,
+          "detail": "matched 'चेन्नई'"
+        },
+        {
+          "name": "expect:अर्जुन",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "entities-06",
+      "category": "entities",
+      "pair": null,
+      "source": "Amazon delivered my parcel today.",
+      "output": "हार्मनल आईम्स आपकी फिल्टर पर डिजाइन कर दिया है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.80"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:अमेज़न|अमेज़ॉन|अमेज़ॅन|अमेजन|अमेजॉन|ऐमज़ॉन|एमेज़ॉन",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:वर्षावन|नदी|जंगल",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-07",
+      "category": "entities",
+      "pair": null,
+      "source": "Hope is coming to the party.",
+      "output": "जीवाची भक्ती वाढतो.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:होप",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:उम्मीद|आशा",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-08",
+      "category": "entities",
+      "pair": null,
+      "source": "Bill Gates founded Microsoft.",
+      "output": "टेक्स्ट भाषण को हिंदी में अनुवाद करें।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.75"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}बिल{END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:गेट्स|गेट्ज़",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:माइक्रोसॉफ्ट|माइक्रोसोफ्ट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:विधेयक|दरवाज़|फाटक",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-09",
+      "category": "entities",
+      "pair": null,
+      "source": "Summer Patel teaches maths at our school.",
+      "output": "शात्री पेटले डिग्री कक्ष में गणित शिकती है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.14"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:समर",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:पटेल",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:गर्मी|ग्रीष्म",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "entities-10",
+      "category": "entities",
+      "pair": null,
+      "source": "Will called me yesterday.",
+      "output": "सोचो सोने की तुम्हारे सुनने की.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}विल{END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:इच्छा|वसीयत|मर्ज़ी",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-01",
+      "category": "formality",
+      "pair": null,
+      "source": "Sir, please sit down.",
+      "output": "दूसरे को शामिल करें।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{AAP}|बैठिए|बैठिये|बैठें|जाइए|जाइये",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{TUM}|बैठो|बैठ जाओ",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-02",
+      "category": "formality",
+      "pair": null,
+      "source": "Madam, your order is ready.",
+      "output": "मां, आपका खाना समाप्त हुआ है।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.20"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{AAP}",
+          "passed": true,
+          "detail": "matched 'आपका'"
+        },
+        {
+          "name": "forbid:{TUM}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-03",
+      "category": "formality",
+      "pair": null,
+      "source": "Dear customer, your account has been updated.",
+      "output": "मैं वैशिष्ट्य वाले सेवासद्ध व्यक्ति ने अपनी सेवा को पुरालिपि में बदलाया।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.71"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{AAP}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{TUM}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-04",
+      "category": "formality",
+      "pair": null,
+      "source": "Grandfather, would you like some tea?",
+      "output": "आप शिकार की इच्छा है?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.83"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{AAP}|लेंगे|पिएंगे|पीएंगे|लीजिए|लीजिये",
+          "passed": true,
+          "detail": "matched 'आप'"
+        },
+        {
+          "name": "forbid:{TUM}|लोगे|पियोगे|पीओगे",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-05",
+      "category": "formality",
+      "pair": null,
+      "source": "Please submit your documents by Friday.",
+      "output": "आपकी सामग्रियों को अगस्त 15 को पहले शेयर करें।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{AAP}|{START}करें{END}|कीजिए|कीजिये|करिए|करिये",
+          "passed": true,
+          "detail": "matched 'आपकी'"
+        },
+        {
+          "name": "forbid:{TUM}|{START}करो{END}|{START}कर दो{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-06",
+      "category": "formality",
+      "pair": null,
+      "source": "Doctor, can you tell me what is wrong with my son?",
+      "output": "वेडियो, आपको उस दुनिया की क्या गलती है जिसे आपका बेटा दिया गया?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.18"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{AAP}",
+          "passed": true,
+          "detail": "matched 'आपको'"
+        },
+        {
+          "name": "forbid:{TUM}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-07",
+      "category": "formality",
+      "pair": null,
+      "source": "Officer, can you help me find my car?",
+      "output": "सहयोगी, मैं मौजूदा मोटरवाहियों को जा सकता हूं?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{AAP}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{TUM}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "formality-08",
+      "category": "formality",
+      "pair": null,
+      "source": "Hey kid, come here and sit next to me.",
+      "output": "असली, छाती, आपने मुझसे चलकर मेरे बारे में कहानी लेने की इच्छा थी।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.44"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}(?:आओ|बैठो|आ|बैठ){END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{AAP}|आइए|आइये|बैठिए|बैठिये",
+          "passed": false,
+          "detail": "matched 'आपने'"
+        }
+      ]
+    },
+    {
+      "id": "formality-09",
+      "category": "formality",
+      "pair": null,
+      "source": "Bro, are you coming to the match tonight?",
+      "output": "आप नहीं हुए तो अगली दिसंबर को कप्तानी के लिए आए पड़ें?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{TUM}|रहे हो|रहा है",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{AAP}",
+          "passed": false,
+          "detail": "matched 'आप'"
+        }
+      ]
+    },
+    {
+      "id": "formality-10",
+      "category": "formality",
+      "pair": null,
+      "source": "Shut up and listen to me!",
+      "output": "बोलो और मेरी बातें सुनो!",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.83"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:सुनो|{START}सुन{END}|चुप",
+          "passed": true,
+          "detail": "matched 'सुनो'"
+        },
+        {
+          "name": "forbid:{AAP}|सुनिए|सुनिये|सुनें|कृपया",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-01f",
+      "category": "gender",
+      "pair": "g01",
+      "source": "The doctor said that she will come tomorrow.",
+      "output": "देवाच्या परम्परेने तुमच्याला नोट खोललेले की आदिम्बर सर्वश्रेष्ठता तुमचं शास्त्रियांपासून बरोबर आहेत.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_F}|{START}वाली{END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-01m",
+      "category": "gender",
+      "pair": "g01",
+      "source": "The doctor said that he will come tomorrow.",
+      "output": "यहाँ दूकानदार बताते है कि वह आगे आएगा।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": "matched 'आएगा'"
+        },
+        {
+          "name": "forbid:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-03f",
+      "category": "gender",
+      "pair": "g03",
+      "source": "The nurse said that she will stay at the hospital tonight.",
+      "output": "कि एक नारी ने बताए जैसे उसकी शुक्रवार को हाई स्कूल में रहेगी।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.18"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": "matched 'रहेगी'"
+        },
+        {
+          "name": "forbid:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-03m",
+      "category": "gender",
+      "pair": "g03",
+      "source": "The nurse said that he will stay at the hospital tonight.",
+      "output": "नायक ने बताया कि वह वहराव तोड़ देछ जाएगा।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.82"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": "matched 'जाएगा'"
+        },
+        {
+          "name": "forbid:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-06f",
+      "category": "gender",
+      "pair": "g06",
+      "source": "The CEO said that she will announce the results on Monday.",
+      "output": "आईपीएस ने कहा कि वह शौर्य 1 तुलसीदारी होगा.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.82"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_F}|{START}वाली{END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": false,
+          "detail": "matched 'होगा'"
+        }
+      ]
+    },
+    {
+      "id": "gender-06m",
+      "category": "gender",
+      "pair": "g06",
+      "source": "The CEO said that he will announce the results on Monday.",
+      "output": "गोर्टी ने कहा कि वह रोजगार में पत्र प्राप्त करेगा।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.91"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": "matched 'करेगा'"
+        },
+        {
+          "name": "forbid:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-08f",
+      "category": "gender",
+      "pair": "g08",
+      "source": "The driver said that she will reach in ten minutes.",
+      "output": "दriver कहा जा कि उसने एक समय में पहुंचेगी।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "78% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.90"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": "matched 'पहुंचेगी'"
+        },
+        {
+          "name": "forbid:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-08m",
+      "category": "gender",
+      "pair": "g08",
+      "source": "The driver said that he will reach in ten minutes.",
+      "output": "दriver को उसने कहा कि वह तीन मिनट तक पहुंचेगा।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "81% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": "matched 'पहुंचेगा'"
+        },
+        {
+          "name": "forbid:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-11f",
+      "category": "gender",
+      "pair": "g11",
+      "source": "The lawyer said that she will fight the case.",
+      "output": "लिए की गरीबी का दाखवन करने में वह शिकार राक्षास्त्री कहीं लगातार गरीबी का इरादा करने का चरण।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 2.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_F}|{START}वाली{END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-11m",
+      "category": "gender",
+      "pair": "g11",
+      "source": "The lawyer said that he will fight the case.",
+      "output": "लुकर ने कहा कि वह विचार का खेद करेंगे।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": "matched 'करेंगे'"
+        },
+        {
+          "name": "forbid:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-16f",
+      "category": "gender",
+      "pair": "g16",
+      "source": "The firefighter said that she will save the child.",
+      "output": "उनकी बसेंटी कहने की तरह, वह जड़े को बचाएगी.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": "matched 'बचाएगी'"
+        },
+        {
+          "name": "forbid:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-16m",
+      "category": "gender",
+      "pair": "g16",
+      "source": "The firefighter said that he will save the child.",
+      "output": "खालील आहारालाई जुन गर्दन देख्ने जा सकता हो।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.89"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-17f",
+      "category": "gender",
+      "pair": "g17",
+      "source": "The receptionist said that she will call you back.",
+      "output": "हार्डवेस फोन के प्रस्तुत हुए और आपको नवीन नंतर से लिए बताएगी.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.33"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": "matched 'बताएगी'"
+        },
+        {
+          "name": "forbid:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-17m",
+      "category": "gender",
+      "pair": "g17",
+      "source": "The receptionist said that he will call you back.",
+      "output": "एक दिन से जल्द ही आपको भेजेंगे.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.78"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{FUT_M}|{START}(?:वाला|वाले){END}",
+          "passed": true,
+          "detail": "matched 'भेजेंगे'"
+        },
+        {
+          "name": "forbid:{FUT_F}|{START}वाली{END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-02f",
+      "category": "gender",
+      "pair": "g02",
+      "source": "The engineer is checking the bridge today. She is very careful.",
+      "output": "यह कंपनी वाली संरक्षक यादव को आज बारह्नों के लिए बर्गी को चेक कर रही है। वह आरंभिक रूप से उचित है।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 2.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_F}",
+          "passed": true,
+          "detail": "matched 'रही'"
+        },
+        {
+          "name": "forbid:{PROG_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-02m",
+      "category": "gender",
+      "pair": "g02",
+      "source": "The engineer is checking the bridge today. He is very careful.",
+      "output": "कंट्रोलर को जलाने की मदद कर रहा है। वह दबा रहा है।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.09"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_M}",
+          "passed": true,
+          "detail": "matched 'रहा'"
+        },
+        {
+          "name": "forbid:{PROG_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-07f",
+      "category": "gender",
+      "pair": "g07",
+      "source": "The cook is preparing lunch. She is from Kerala.",
+      "output": "पेपर खानदारी जीर्ण है. उसने कैलिफोर्निया से आई।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.89"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_F}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PROG_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-07m",
+      "category": "gender",
+      "pair": "g07",
+      "source": "The cook is preparing lunch. He is from Kerala.",
+      "output": "काउंटी के जर्मन हैं। हल्का कूंछ कर रहा है।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_M}",
+          "passed": true,
+          "detail": "matched 'रहा'"
+        },
+        {
+          "name": "forbid:{PROG_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-09f",
+      "category": "gender",
+      "pair": "g09",
+      "source": "The scientist said that she is working on a new vaccine.",
+      "output": "संस्कृति ने कहा यह कि वह एक नया विज्ञापन खेल रूप में काम कर रही है।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.45"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_F}",
+          "passed": true,
+          "detail": "matched 'रही'"
+        },
+        {
+          "name": "forbid:{PROG_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-09m",
+      "category": "gender",
+      "pair": "g09",
+      "source": "The scientist said that he is working on a new vaccine.",
+      "output": "एक संस्करण विज्ञानी कहते हैं कि वह एक नया विखाड़न चर्चा चलाती है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.18"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_M}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PROG_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-14f",
+      "category": "gender",
+      "pair": "g14",
+      "source": "The farmer is watering the fields. She is very hardworking.",
+      "output": "मार्जनीने कालवको भाग पर जल दिया है। उसने बहुत निश्चित काम कर थी।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.30"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_F}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PROG_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-14m",
+      "category": "gender",
+      "pair": "g14",
+      "source": "The farmer is watering the fields. He is very hardworking.",
+      "output": "मांसेवान खेलने वाले क्षेत्रों को जलना है। वह अच्छी बातचीत करता है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.20"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_M}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PROG_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-19f",
+      "category": "gender",
+      "pair": "g19",
+      "source": "\"I am going to the market,\" said my mother.",
+      "output": "मैं बेड़े से आऊंगा, वह महिला बताती है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.89"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_F}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PROG_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-19m",
+      "category": "gender",
+      "pair": "g19",
+      "source": "\"I am going to the market,\" said my father.",
+      "output": "मेरा पिता मैटरल जाना चुका है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.67"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PROG_M}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PROG_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-10f",
+      "category": "gender",
+      "pair": "g10",
+      "source": "The soldier said that she was ready for the mission.",
+      "output": "एक सौहार्द बताती है कि वह अपनी काम को जगह डालने की तैयारी कर रही है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.60"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PAST_F}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PAST_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-10m",
+      "category": "gender",
+      "pair": "g10",
+      "source": "The soldier said that he was ready for the mission.",
+      "output": "शिशुआद्या चांडालाला काळात त्यांची गरिदी घेतली.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.60"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PAST_M}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PAST_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-13f",
+      "category": "gender",
+      "pair": "g13",
+      "source": "The manager said that she was happy with the team.",
+      "output": "लॉकर ने कहाँ था कि उसने टीम को शुभकामनात्मक रहा।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PAST_F}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PAST_M}",
+          "passed": false,
+          "detail": "matched 'था'"
+        }
+      ]
+    },
+    {
+      "id": "gender-13m",
+      "category": "gender",
+      "pair": "g13",
+      "source": "The manager said that he was happy with the team.",
+      "output": "मानी ने कहा कि वह टीम को धन्यवाद दिया।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.90"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{PAST_M}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{PAST_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-04f",
+      "category": "gender",
+      "pair": "g04",
+      "source": "The pilot said that she was tired after the long flight.",
+      "output": "हाल ही में एक पिलायटर ने कहा कि उसने लंबी जागरूकता रही है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.18"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}थकी{END}|थक (?:गई|गयी|चुकी)",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}(?:थका|थके){END}|थक (?:गया|गए|गये|चुका|चुके)",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-04m",
+      "category": "gender",
+      "pair": "g04",
+      "source": "The pilot said that he was tired after the long flight.",
+      "output": "फ़ायर करते हुए यहाँ पर उसने अपने मानव स्वास्थ्य योग्यता को प्रेरित किया।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.18"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}(?:थका|थके){END}|थक (?:गया|गए|गये|चुका|चुके)",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}थकी{END}|थक (?:गई|गयी|चुकी)",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-05f",
+      "category": "gender",
+      "pair": "g05",
+      "source": "The teacher went home early because she was sick.",
+      "output": "शिक्षक इस्तेमाल किया होता था क्योंकि उसने जीवन का मध्य तक रहा।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.33"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{WENT_F}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{WENT_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-05m",
+      "category": "gender",
+      "pair": "g05",
+      "source": "The teacher went home early because he was sick.",
+      "output": "विशेषाधिकारी अजीब वाक्य जो अपने शिक्षक द्वारा घटित है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{WENT_M}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{WENT_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-15f",
+      "category": "gender",
+      "pair": "g15",
+      "source": "The professor went to Delhi last week because she had a conference.",
+      "output": "भारत के देशवासिये की तथ्य व्यक्त करने के लिए व्यक्तिगत समय को दिया।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.08"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{WENT_F}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{WENT_M}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-15m",
+      "category": "gender",
+      "pair": "g15",
+      "source": "The professor went to Delhi last week because he had a conference.",
+      "output": "एक शिक्षक छह सप्ताह पहले दिल्ली में आया, क्योंकि वह कोल आया था।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.08"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{WENT_M}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{WENT_F}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-12f",
+      "category": "gender",
+      "pair": "g12",
+      "source": "The mechanic came late today because her bike broke down.",
+      "output": "माइकेनिस्मनी आज ने शाम चली गई है क्योंकि उसकी मूर्ती बंद हो गई है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.40"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}(?:आई|आयी|आईं|आयीं|पहुंची|पहुंचीं){END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}(?:आया|आए|आये|पहुंचा|पहुंचे){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-12m",
+      "category": "gender",
+      "pair": "g12",
+      "source": "The mechanic came late today because his bike broke down.",
+      "output": "माइक्की को अगले दिन पार्ल नहीं आई क्योंकि वह कारवाई छोड़ दी।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.20"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}(?:आया|आए|आये|पहुंचा|पहुंचे){END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}(?:आई|आयी|आईं|आयीं|पहुंची|पहुंचीं){END}",
+          "passed": false,
+          "detail": "matched 'आई'"
+        }
+      ]
+    },
+    {
+      "id": "gender-18f",
+      "category": "gender",
+      "pair": "g18",
+      "source": "The security guard is standing at the gate. She is new here.",
+      "output": "दीवार पर स्वीकृत एक संरक्षक छात्र है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.58"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}(?:खड़ी|खड़ीं){END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}(?:खड़ा|खड़े){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "gender-18m",
+      "category": "gender",
+      "pair": "g18",
+      "source": "The security guard is standing at the gate. He is new here.",
+      "output": "सुरक्षा सेना कोने से रहा है। वह नया एक था.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.83"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}(?:खड़ा|खड़े){END}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}(?:खड़ी|खड़ीं){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-01",
+      "category": "idioms",
+      "pair": null,
+      "source": "It is raining cats and dogs.",
+      "output": "हाँ, रात्रि कैलास और धोबी चढ़ रहे।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.17"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:बारिश|वर्षा|बरस",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:बिल्ली|बिल्लि|कुत्त",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-02",
+      "category": "idioms",
+      "pair": null,
+      "source": "The exam was a piece of cake.",
+      "output": "The exam was a piece of cake. (अक्सर तुलना में, यह अपनी मदद करता है.)",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": false,
+          "detail": "48% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 2.14"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:आसान|सरल|बाएं हाथ का खेल|चुटकी",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:केक|टुकड़",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-03",
+      "category": "idioms",
+      "pair": null,
+      "source": "Don't spill the beans about the party.",
+      "output": "याद नहीं बचाएं जो पैटनी में लड़ाई का बारे में.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.25"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{NEG}",
+          "passed": true,
+          "detail": "matched 'नहीं'"
+        },
+        {
+          "name": "expect:राज़|राज|भेद|रहस्य|बता|खोल",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:बीन|फली|फलियां|{START}सेम{END}|गिरा",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-04",
+      "category": "idioms",
+      "pair": null,
+      "source": "I am feeling under the weather today.",
+      "output": "मैं यादृच्छिक हूँ इस दिन.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.71"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:तबीयत|तबियत|बीमार|ठीक नहीं|अस्वस्थ|अच्छा नहीं|बुखार",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:मौसम",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-05",
+      "category": "idioms",
+      "pair": null,
+      "source": "That phone costs an arm and a leg.",
+      "output": "यह फोन एक और एक लाल लाल है.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:महंगा|महंगी|बहुत पैसे|बहुत ज़्यादा|बहुत ज्यादा|भारी कीमत",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}हाथ|बांह|टांग|{START}पैर",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-06",
+      "category": "idioms",
+      "pair": null,
+      "source": "We meet once in a blue moon.",
+      "output": "माझ्या काळात तीन दिनांमा तर दिशे नहीं जाऊंही पाच दिवस देरात जातात.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.71"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:कभी-कभार|कभी कभार|कभी-कभी|कभी कभी|बहुत कम|शायद ही|ईद का चांद",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:नील|नीले|नीला",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-07",
+      "category": "idioms",
+      "pair": null,
+      "source": "Break a leg tonight!",
+      "output": "खाऊँदरे को अंधेरा रखें!",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:शुभकामना|गुड लक|बेस्ट ऑफ लक|सफल|कामयाब|अच्छा प्रदर्शन|बढ़िया",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:तोड़|टांग|{START}पैर",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-08",
+      "category": "idioms",
+      "pair": null,
+      "source": "He let the cat out of the bag.",
+      "output": "उसने छाची खोल दिया।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:राज़|राज|भेद|रहस्य|पोल|बता",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:बिल्ली|थैल|{START}बैग",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-09",
+      "category": "idioms",
+      "pair": null,
+      "source": "Let's call it a day.",
+      "output": "मेरा दिन बराबर बना।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.67"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:खत्म|ख़त्म|समाप्त|बस करते|बंद करते|इतना ही|यहीं|आज के लिए",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:दिन कह|एक दिन",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-10",
+      "category": "idioms",
+      "pair": null,
+      "source": "You hit the nail on the head.",
+      "output": "आपकी जानकारी अच्छी तरह से जानकर थी।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:सही|बिल्कुल|ठीक",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:कील|हथौड़|{START}सिर",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-11",
+      "category": "idioms",
+      "pair": null,
+      "source": "Stop beating around the bush.",
+      "output": "ठहराव करून चेतना लें।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.80"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:घुमा|सीधे|गोल-मोल|गोलमोल|इधर-उधर|मुद्दे",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:झाड़|{START}पीट|{START}मार",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "idioms-12",
+      "category": "idioms",
+      "pair": null,
+      "source": "Cricket is not my cup of tea.",
+      "output": "क्रिकेट मे हमेशा मुझे अपने दर्द दे रहा है.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.29"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:पसंद|रुचि|दिलचस्पी|शौक|बस की बात",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:{START}कप|प्याल|{START}चाय",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "negation-01",
+      "category": "negation",
+      "pair": null,
+      "source": "Do not touch the wire.",
+      "output": "यादी में इसे नहीं डालें।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{NEG}",
+          "passed": true,
+          "detail": "matched 'नहीं'"
+        }
+      ]
+    },
+    {
+      "id": "negation-02",
+      "category": "negation",
+      "pair": null,
+      "source": "Nobody came to the meeting.",
+      "output": "किसी नहीं आ गया।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.80"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:कोई.*नहीं|किसी.*नहीं",
+          "passed": true,
+          "detail": "matched 'किसी नहीं'"
+        }
+      ]
+    },
+    {
+      "id": "negation-03",
+      "category": "negation",
+      "pair": null,
+      "source": "I have never seen snow.",
+      "output": "मेरे पास दुनिया का गर्मी नहीं दिखाई रही है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.80"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:कभी.*(?:नहीं|{START}न{END})",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "negation-04",
+      "category": "negation",
+      "pair": null,
+      "source": "She is not unhappy with the result.",
+      "output": "हमें कोई भी बुरी स्थिति नहीं है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:(?:नाख़ुश|नाखुश|असंतुष्ट|दुखी|नाराज़|नाराज) नहीं",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "negation-05",
+      "category": "negation",
+      "pair": null,
+      "source": "Neither Ravi nor Meena knows the answer.",
+      "output": "केवल रवि और मीना यहाँ जानती हैं।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{START}(?:न|ना) (?:तो|ही){END}|दोनों.*{NEG}",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:रवि",
+          "passed": true,
+          "detail": "matched 'रवि'"
+        },
+        {
+          "name": "expect:मीना",
+          "passed": true,
+          "detail": "matched 'मीना'"
+        }
+      ]
+    },
+    {
+      "id": "negation-06",
+      "category": "negation",
+      "pair": null,
+      "source": "The medicine is not safe for children.",
+      "output": "खोज करने के लिए यह विज्ञापन या किसी वर्गीकरण के अनुसार निर्दिष्ट नहीं है।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 2.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:नहीं|असुरक्षित",
+          "passed": true,
+          "detail": "matched 'नहीं'"
+        },
+        {
+          "name": "forbid:{START}सुरक्षित (?:है|हैं){END}",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "negation-07",
+      "category": "negation",
+      "pair": null,
+      "source": "Don't forget to lock the door.",
+      "output": "विछेद खोलें।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": false,
+          "detail": "output/source word ratio 0.29"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:{NEG}|याद",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "negation-08",
+      "category": "negation",
+      "pair": null,
+      "source": "Hardly anyone believed his story.",
+      "output": "कुछ नहीं किसी के कारण कहानी को सम्पन्न करता है.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 2.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:शायद ही|मुश्किल से|बहुत कम|कम ही|गिने-चुने",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "negation-09",
+      "category": "negation",
+      "pair": null,
+      "source": "No smoking.",
+      "output": "अनिश्चित।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:निषेध|निषिद्ध|वर्जित|मना|प्रतिबंध|{NEG}",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "numbers-01",
+      "category": "numbers",
+      "pair": null,
+      "source": "The train leaves at 7:45 pm on 12 March.",
+      "output": "मोटर ट्राइल शाम 12 मे 7:45 PM पर निकलता है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "89% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.10"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:मार्च",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:शाम|रात|pm|अपराह्न",
+          "passed": true,
+          "detail": "matched 'शाम'"
+        }
+      ]
+    },
+    {
+      "id": "numbers-02",
+      "category": "numbers",
+      "pair": null,
+      "source": "The temperature dropped to -5 degrees.",
+      "output": "किनारे गुजरने की वातावरण समय -5 सेट.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.17"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:माइनस|शून्य से|-5|−5",
+          "passed": true,
+          "detail": "matched '-5'"
+        }
+      ]
+    },
+    {
+      "id": "numbers-03",
+      "category": "numbers",
+      "pair": null,
+      "source": "The meeting has been moved from Tuesday to Thursday.",
+      "output": "परामर्श बुद्धि को चौथी दिन में लिया गया है.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:मंगलवार",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:गुरुवार|बृहस्पतिवार|वीरवार",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "numbers-04",
+      "category": "numbers",
+      "pair": null,
+      "source": "I need 500 grams of sugar, not 50.",
+      "output": "हमारा चिड़िया सूखा 500 ग्राम तकराहट की जाए, न 50.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.25"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:ग्राम",
+          "passed": true,
+          "detail": "matched 'ग्राम'"
+        }
+      ]
+    },
+    {
+      "id": "numbers-05",
+      "category": "numbers",
+      "pair": null,
+      "source": "The flat costs 45,00,000 rupees.",
+      "output": "हर कीमत 4, 50, 000 रूपये में है.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "detail": "missing 4500000"
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.14"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:रुपये|रुपए|रु\\.|₹",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "numbers-06",
+      "category": "numbers",
+      "pair": null,
+      "source": "Call me at 9876543210.",
+      "output": "सुनें मेरा 9876543210.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.75"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "numbers-07",
+      "category": "numbers",
+      "pair": null,
+      "source": "The shop is open from 9 am to 6 pm.",
+      "output": "हमारा दुकान 9:00 बजे से 18:00 बजे खिले हुए है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "detail": "missing 6"
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.20"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:सुबह|पूर्वाह्न|am",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:शाम|अपराह्न|pm",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "numbers-08",
+      "category": "numbers",
+      "pair": null,
+      "source": "She scored 98.5% in her exams.",
+      "output": "She scored 98.5% in her exams.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": false,
+          "detail": "0% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:प्रतिशत|%",
+          "passed": true,
+          "detail": "matched '5%'"
+        }
+      ]
+    },
+    {
+      "id": "numbers-09",
+      "category": "numbers",
+      "pair": null,
+      "source": "The population of the town is 3,800.",
+      "output": "स्थानीय कीमत 3,800 है।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.62"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "numbers-10",
+      "category": "numbers",
+      "pair": null,
+      "source": "My flight number is AI 302 and it departs at 06:15.",
+      "output": "हराने की नंबर हूँ AI 302 और इन लाइनर को 06:15 पर जुड़ता है.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "92% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.25"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "numbers-11",
+      "category": "numbers",
+      "pair": null,
+      "source": "The bill came to Rs. 1,250, and I paid with a 2,000 note.",
+      "output": "लाइबरा 1,250 रूपी की धनराशि में चुनी गई थी, और मैं 2,000 रूपी की धनराशि का भुगतान करके इस लाइबरा को परिवर्तित कर दिया.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.73"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "numbers-12",
+      "category": "numbers",
+      "pair": null,
+      "source": "Room 204 is on the second floor.",
+      "output": "खाड़ी 204 द्वितीय चराल का है.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.86"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:दूसरी|दूसरे|{START}2{END}",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "numbers-13",
+      "category": "numbers",
+      "pair": null,
+      "source": "Only 3 of the 12 students passed.",
+      "output": "हाल ही में 3 युवकों में से 12 योग्य थे.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.43"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:केवल|सिर्फ|मात्र|{START}ही{END}",
+          "passed": true,
+          "detail": "matched 'ही'"
+        }
+      ]
+    },
+    {
+      "id": "questions-01",
+      "category": "questions",
+      "pair": null,
+      "source": "Where is the nearest hospital?",
+      "output": "कौन से सरकारी स्थल सबसे निकट है?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.40"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:कहां",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:अस्पताल|हॉस्पिटल",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:\\?",
+          "passed": true,
+          "detail": "matched 'है?'"
+        }
+      ]
+    },
+    {
+      "id": "questions-02",
+      "category": "questions",
+      "pair": null,
+      "source": "Who left the door open?",
+      "output": "किसने दर्द लगाकर दरम्यान खाली छुआ?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.20"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:किसने|कौन",
+          "passed": true,
+          "detail": "matched 'किसने'"
+        },
+        {
+          "name": "expect:\\?",
+          "passed": true,
+          "detail": "matched 'छुआ?'"
+        }
+      ]
+    },
+    {
+      "id": "questions-03",
+      "category": "questions",
+      "pair": null,
+      "source": "Why are you late?",
+      "output": "क्यों तुम पहले आए नहीं?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.25"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:क्यों",
+          "passed": true,
+          "detail": "matched 'क्यों'"
+        },
+        {
+          "name": "expect:\\?",
+          "passed": true,
+          "detail": "matched 'नहीं?'"
+        }
+      ]
+    },
+    {
+      "id": "questions-04",
+      "category": "questions",
+      "pair": null,
+      "source": "How much does this shirt cost?",
+      "output": "कितना हासिल किया गया है यह सांतू का?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.33"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:कितन|क्या कीमत|क्या दाम",
+          "passed": true,
+          "detail": "matched 'कितना'"
+        },
+        {
+          "name": "expect:\\?",
+          "passed": true,
+          "detail": "matched 'का?'"
+        }
+      ]
+    },
+    {
+      "id": "questions-05",
+      "category": "questions",
+      "pair": null,
+      "source": "Did you finish your homework?",
+      "output": "हां, मैं तैयार हुआ हूं।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:पूरा|खत्म|ख़त्म|कर लिया|समाप्त",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:\\?",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "questions-06",
+      "category": "questions",
+      "pair": null,
+      "source": "Which bus goes to the airport?",
+      "output": "जो बॉस पहुंच पाउडर के लिए चलता रहता है?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:कौन सी|कौनसी|कौन-सी|{START}किस",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:हवाई अड्डे|हवाई अड्डा|हवाईअड्डे|एयरपोर्ट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:\\?",
+          "passed": true,
+          "detail": "matched 'है?'"
+        }
+      ]
+    },
+    {
+      "id": "robustness-01",
+      "category": "robustness",
+      "pair": null,
+      "source": "teh weather is realy nice today",
+      "output": "हां, तारा आज लगभग प्रायोजकताओं का आशय है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.33"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:मौसम",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:आज",
+          "passed": true,
+          "detail": "matched 'आज'"
+        },
+        {
+          "name": "expect:अच्छा|सुहाना|बढ़िया|शानदार|सुंदर|बेहतरीन",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "robustness-02",
+      "category": "robustness",
+      "pair": null,
+      "source": "PLEASE CLOSE THE WINDOW.",
+      "output": "કोटी को छोड़ें.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "80% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.75"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:खिड़की|विंडो",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:बंद",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "robustness-03",
+      "category": "robustness",
+      "pair": null,
+      "source": "where r u going??",
+      "output": "कैसे जाने रहको?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.75"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:कहां",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:जा रहे|जा रही|जा रहा",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "robustness-04",
+      "category": "robustness",
+      "pair": null,
+      "source": "thx for the gift, i luv it",
+      "output": "द्वारा जीवाला, मैं इसे पसंद हो।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.86"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:धन्यवाद|शुक्रिया|थैंक्स|थैंक यू",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:तोहफ़|तोहफ|उपहार|गिफ्ट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:पसंद|प्यार|अच्छा लगा|बहुत अच्छा",
+          "passed": true,
+          "detail": "matched 'पसंद'"
+        }
+      ]
+    },
+    {
+      "id": "robustness-05",
+      "category": "robustness",
+      "pair": null,
+      "source": "Can   you  send me   the report ?",
+      "output": "पालन भेज सकते तू रिपोर्ट का?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:रिपोर्ट",
+          "passed": true,
+          "detail": "matched 'रिपोर्ट'"
+        },
+        {
+          "name": "expect:भेज",
+          "passed": true,
+          "detail": "matched 'भेज'"
+        }
+      ]
+    },
+    {
+      "id": "robustness-06",
+      "category": "robustness",
+      "pair": null,
+      "source": "i cant find my keys anywhere",
+      "output": "मेरे पास कीजिए तुम किसी की इकट्ठा नहीं जा सकती",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.67"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:चाबी|चाबियां|चाबियों|कुंजी",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "expect:नहीं",
+          "passed": true,
+          "detail": "matched 'नहीं'"
+        },
+        {
+          "name": "expect:कहीं",
+          "passed": false,
+          "detail": "no match"
+        }
+      ]
+    },
+    {
+      "id": "word-sense-01a",
+      "category": "word_sense",
+      "pair": "ws01",
+      "source": "I deposited the money in the bank.",
+      "output": "हमें धन को बैंडर में भेजा गया।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:बैंक",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:किनारे|किनारा|{START}तट",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-01b",
+      "category": "word_sense",
+      "pair": "ws01",
+      "source": "We had a picnic on the bank of the river.",
+      "output": "हम धावक के नीचे की पाँव किया था.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.80"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:किनारे|किनारा|{START}तट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:बैंक",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-02a",
+      "category": "word_sense",
+      "pair": "ws02",
+      "source": "A bat flew out of the cave.",
+      "output": "कोताहल गाँव से बाहर बच रहा है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:चमगादड़",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:बल्ल|{START}बैट",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-02b",
+      "category": "word_sense",
+      "pair": "ws02",
+      "source": "He hit the ball with his new bat.",
+      "output": "हाँ, वह अपनी नयी बारेरी को कोई संभावना नहीं करता।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.25"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:बल्ल|{START}बैट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:चमगादड़",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-03a",
+      "category": "word_sense",
+      "pair": "ws03",
+      "source": "This bag is very light.",
+      "output": "ये कपड़ा अच्छी तरह की मोटी है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.40"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:हल्क|हलक",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:रोशनी|प्रकाश|लाइट|बत्ती",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-03b",
+      "category": "word_sense",
+      "pair": "ws03",
+      "source": "Please turn off the light.",
+      "output": "जल्दी से घुमाएं।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.60"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:लाइट|बत्ती|बिजली|रोशनी|प्रकाश",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:हल्क|हलक",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-04a",
+      "category": "word_sense",
+      "pair": "ws04",
+      "source": "We watched the cricket match on TV.",
+      "output": "हां, क्रिकेट टेस्टियर दरोताईला चल्याला देखिवा.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.86"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:मैच|मुकाबल",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:माचिस|तीली",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-04b",
+      "category": "word_sense",
+      "pair": "ws04",
+      "source": "He lit the candle with a match.",
+      "output": "उसने केला कोण्डल से किस्मा खालीला खाते.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:माचिस|तीली",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:मैच|मुकाबल",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-05a",
+      "category": "word_sense",
+      "pair": "ws05",
+      "source": "They left the office at six.",
+      "output": "उन्होंने कंपनी के साथ आठ बजे छोड़ा।",
+      "passed": true,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.17"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:निकल|{START}चले|{START}गए{END}|छोड़",
+          "passed": true,
+          "detail": "matched 'छोडा'"
+        },
+        {
+          "name": "forbid:बाएं|बायें|बाईं|बायीं|लेफ्ट",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-05b",
+      "category": "word_sense",
+      "pair": "ws05",
+      "source": "Turn left at the next signal.",
+      "output": "सैन्टाई चालू करें।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.50"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:बाएं|बायें|बाईं|बायीं|बाई ओर|लेफ्ट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:छोड़|{START}चले गए|{START}निकल",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-06a",
+      "category": "word_sense",
+      "pair": "ws06",
+      "source": "The spring in this pen is broken.",
+      "output": "फीस इस पेन में गिर गया है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:स्प्रिंग|कमानी",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:वसंत|बसंत|झरना|झरने",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-06b",
+      "category": "word_sense",
+      "pair": "ws06",
+      "source": "Flowers bloom in spring.",
+      "output": "पानी जल जाता है, जब आलस्य अपने समय में खेल रहती है.",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 3.00"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:वसंत|बसंत",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:स्प्रिंग|कमानी",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-07a",
+      "category": "word_sense",
+      "pair": "ws07",
+      "source": "What is the date today?",
+      "output": "आज कब रोज है?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 0.80"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:तारीख|तारीख़|तिथि|दिनांक|डेट",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:खजूर",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "word-sense-07b",
+      "category": "word_sense",
+      "pair": "ws07",
+      "source": "Dates are a sweet fruit.",
+      "output": "आवहन एक सुगंधित काला ग्रेटर है।",
+      "passed": false,
+      "checks": [
+        {
+          "name": "non_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "script",
+          "passed": true,
+          "detail": "100% of letters are Devanagari"
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "length",
+          "passed": true,
+          "detail": "output/source word ratio 1.20"
+        },
+        {
+          "name": "repetition",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expect:खजूर",
+          "passed": false,
+          "detail": "no match"
+        },
+        {
+          "name": "forbid:तारीख|तारीख़|तिथि|दिनांक",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}
