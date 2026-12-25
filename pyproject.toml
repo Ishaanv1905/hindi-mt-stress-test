@@ -28,6 +28,7 @@ models = [
     "transformers>=4.45",
     "sentencepiece>=0.2",
     "safetensors>=0.4",
+    "huggingface_hub>=0.23",
 ]
 dev = ["pytest>=8", "ruff>=0.8", "matplotlib>=3.7"]
 

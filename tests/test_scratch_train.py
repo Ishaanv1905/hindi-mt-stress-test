@@ -10,6 +10,7 @@ pytest.importorskip("sentencepiece")
 
 import numpy as np  # noqa: E402
 
+from hindimt.cli import main  # noqa: E402
 from hindimt.data import Pair, write_pairs  # noqa: E402
 from hindimt.scratch.__main__ import main as scratch_main  # noqa: E402
 from hindimt.scratch.model import BOS_ID, EOS_ID, PAD_ID, PRESETS  # noqa: E402
@@ -159,6 +160,12 @@ def test_train_resume_export_and_translate(toy, tmp_path, monkeypatch):
     assert info["num_parameters"] == model.num_parameters()
     assert tokenizer.vocab_size == 100
 
+    # The trained files work as the registered system.
+    assert (
+        main(["translate", "-s", "scratch-transformer", "-o", f"source={best}", "the red house."])
+        == 0
+    )
+
 
 def test_scratch_cli_runs_every_step(toy, tmp_path, capsys):
     _, train_file, dev_file, _ = toy
@@ -208,3 +215,8 @@ def test_scratch_cli_runs_every_step(toy, tmp_path, capsys):
     ]
     assert scratch_main(args) == 0
     assert '"step": 2' in capsys.readouterr().out
+
+
+def test_missing_source_is_a_clear_error(capsys):
+    assert main(["translate", "-s", "scratch-transformer", "-o", "source=./nowhere", "Hi"]) == 2
+    assert "not a model directory" in capsys.readouterr().err

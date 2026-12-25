@@ -73,3 +73,25 @@ def test_stress_without_cache(cases_dir, tmp_path):
         == 0
     )
     assert "cache" not in json.loads(out.read_text(encoding="utf-8"))["meta"]
+
+
+def test_options_must_be_key_value_and_accepted_by_the_system(capsys):
+    assert main(["translate", "-s", "echo", "-o", "beams", "Hi"]) == 2
+    assert "KEY=VALUE" in capsys.readouterr().err
+    assert main(["translate", "-s", "echo", "-o", "num_beams=4", "Hi"]) == 2
+    assert "does not accept" in capsys.readouterr().err
+
+
+def test_options_are_typed_and_labelled():
+    from argparse import Namespace
+
+    from hindimt.cli import _label, _system_options
+
+    args = Namespace(
+        system="scratch-transformer",
+        prompt=None,
+        temperature=None,
+        option=["num_beams=4", "source=user/repo", "device=cpu"],
+    )
+    assert _system_options(args) == {"num_beams": 4, "source": "user/repo", "device": "cpu"}
+    assert _label(args) == "scratch-transformer-num_beams4"

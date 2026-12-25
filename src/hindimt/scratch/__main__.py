@@ -1,4 +1,4 @@
-"""``python -m hindimt.scratch``: prepare data, fit the tokenizer, train.
+"""``python -m hindimt.scratch``: prepare data, fit the tokenizer, train, upload.
 
 Typical run (the Kaggle notebook does exactly this)::
 
@@ -57,6 +57,14 @@ def cmd_train(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_upload(args: argparse.Namespace) -> int:
+    from hindimt.scratch.hub import upload
+
+    url = upload(args.model, args.repo, private=args.private)
+    print(f"uploaded to {url}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m hindimt.scratch", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -105,6 +113,11 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--" + name.replace("_", "-"), dest=name, type=kind)
     p.set_defaults(func=cmd_train)
 
+    p = sub.add_parser("upload", help="upload the best model to the Hugging Face Hub")
+    p.add_argument("--model", type=Path, default=MODEL_DIR / "best")
+    p.add_argument("--repo", required=True, help="e.g. your-username/hindimt-scratch-transformer")
+    p.add_argument("--private", action="store_true")
+    p.set_defaults(func=cmd_upload)
     return parser
 
 

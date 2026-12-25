@@ -27,6 +27,7 @@ BUILTIN_SYSTEM_MODULES = (
     "hindimt.systems.echo",
     "hindimt.systems.nllb",
     "hindimt.systems.hf_llm",
+    "hindimt.systems.scratch",
 )
 
 

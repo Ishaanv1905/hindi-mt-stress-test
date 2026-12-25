@@ -41,7 +41,29 @@ def _system_options(args: argparse.Namespace) -> dict[str, Any]:
         options["prompt"] = args.prompt
     if getattr(args, "temperature", None) is not None:
         options["temperature"] = args.temperature
+    for item in getattr(args, "option", None) or []:
+        key, value = _parse_option(item)
+        options[key] = value
     return options
+
+
+# Options that change where a model comes from or runs, not what it outputs: kept out of labels.
+_UNLABELLED_OPTIONS = {"source", "device"}
+
+
+def _parse_option(item: str) -> tuple[str, Any]:
+    """``num_beams=4`` → ("num_beams", 4); numbers become int/float, anything else stays text."""
+    key, sep, raw = item.partition("=")
+    if not sep or not key.strip():
+        raise ValueError(f"--option expects KEY=VALUE, got {item!r}")
+    value: Any = raw
+    for kind in (int, float):
+        try:
+            value = kind(raw)
+            break
+        except ValueError:
+            continue
+    return key.strip(), value
 
 
 def _build_system(args: argparse.Namespace, *, cache: bool) -> tuple[Translator, TimedTranslator]:
@@ -55,6 +77,10 @@ def _label(args: argparse.Namespace) -> str:
     stem = args.system + (f"-{args.prompt}" if getattr(args, "prompt", None) else "")
     if getattr(args, "temperature", None) is not None:
         stem += f"-t{args.temperature:g}"
+    for item in getattr(args, "option", None) or []:
+        key, value = _parse_option(item)
+        if key not in _UNLABELLED_OPTIONS:
+            stem += f"-{key}{value}"
     return re.sub(r"[^A-Za-z0-9_.+-]+", "_", stem)
 
 
@@ -212,8 +238,15 @@ def _add_system_args(parser: argparse.ArgumentParser, *, prompt: bool = True) ->
         parser.add_argument(
             "--temperature",
             type=float,
-            help="sample at this temperature (LLM systems; default: greedy decoding)",
+            help="sample at this temperature (default: greedy decoding)",
         )
+    parser.add_argument(
+        "--option",
+        "-o",
+        action="append",
+        metavar="KEY=VALUE",
+        help="extra system option, e.g. -o num_beams=4 or -o source=user/repo (repeatable)",
+    )
 
 
 def _add_run_args(parser: argparse.ArgumentParser, kind: str) -> None:
