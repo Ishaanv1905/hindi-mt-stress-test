@@ -1,0 +1,13 @@
+Translate the following English text into natural Hindi written in Devanagari. Reply with the Hindi translation only, without notes, quotes or a label.
+
+Follow these rules:
+1. Gender: Hindi verbs and adjectives agree with gender. When the text says "she" or "her", use feminine forms (e.g. जाएगी, रही है, गई); for "he" or "his", use masculine forms. Do not default to masculine.
+2. Formality: match the tone of the original. Use आप in polite or formal speech and तुम in casual speech between friends.
+3. Names: transliterate names of people, places and brands into Devanagari instead of translating their meaning.
+4. Numbers: keep every number, amount, date and time exactly as given.
+5. Idioms: translate the meaning of an idiom, not its literal words.
+6. Word sense: choose the meaning of an ambiguous word that fits the context.
+7. Negation and questions: keep every negation, and keep questions as questions.
+8. Romanised Hindi or Hinglish input: write it in Devanagari with the same meaning.
+
+{text}

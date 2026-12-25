@@ -17,6 +17,7 @@ from hindimt.checks import run_case_checks, run_generic_checks
 from hindimt.corpus import build_corpus_results, compare_runs, translate_pairs, write_outputs
 from hindimt.data import load_pairs, sample_pairs
 from hindimt.metrics import DEFAULT_RESAMPLES, DEFAULT_SEED, METRICS
+from hindimt.prompts import PROMPTS
 from hindimt.suite import CATEGORIES, SuiteError, build_results, load_cases, run_suite
 from hindimt.systems import (
     CachedTranslator,
@@ -32,7 +33,6 @@ DEFAULT_CASES = Path("stress_tests")
 DEFAULT_CACHE = Path(".cache/translations")
 DEFAULT_RESULTS = Path("results")
 DEFAULT_DATA = "iitb-test"
-PROMPTS = ("basic", "guided")
 
 
 def _system_options(args: argparse.Namespace) -> dict[str, Any]:
