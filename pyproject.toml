@@ -30,6 +30,8 @@ models = [
     "safetensors>=0.4",
     "huggingface_hub>=0.23",
 ]
+# IndicTransToolkit has no Windows support (use WSL, Kaggle or Colab there).
+indictrans = ["indictranstoolkit>=1.1; platform_system != 'Windows'"]
 dev = ["pytest>=8", "ruff>=0.8", "matplotlib>=3.7"]
 
 [project.scripts]

@@ -342,6 +342,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (ValueError, FileNotFoundError) as exc:  # ValueError includes PatternError
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except ImportError as exc:  # an optional dependency a system needs is not installed
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
