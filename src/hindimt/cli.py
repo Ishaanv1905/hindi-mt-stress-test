@@ -36,7 +36,12 @@ PROMPTS = ("basic", "guided")
 
 
 def _system_options(args: argparse.Namespace) -> dict[str, Any]:
-    return {"prompt": args.prompt} if getattr(args, "prompt", None) else {}
+    options: dict[str, Any] = {}
+    if getattr(args, "prompt", None):
+        options["prompt"] = args.prompt
+    if getattr(args, "temperature", None) is not None:
+        options["temperature"] = args.temperature
+    return options
 
 
 def _build_system(args: argparse.Namespace, *, cache: bool) -> tuple[Translator, TimedTranslator]:
@@ -46,8 +51,10 @@ def _build_system(args: argparse.Namespace, *, cache: bool) -> tuple[Translator,
 
 
 def _label(args: argparse.Namespace) -> str:
-    """Run label: system name plus prompt variant, e.g. ``qwen2.5-1.5b-guided``."""
+    """Run label: system, prompt and temperature, e.g. ``qwen2.5-1.5b-guided-t0.7``."""
     stem = args.system + (f"-{args.prompt}" if getattr(args, "prompt", None) else "")
+    if getattr(args, "temperature", None) is not None:
+        stem += f"-t{args.temperature:g}"
     return re.sub(r"[^A-Za-z0-9_.+-]+", "_", stem)
 
 
@@ -202,6 +209,11 @@ def _add_system_args(parser: argparse.ArgumentParser, *, prompt: bool = True) ->
     parser.add_argument("--system", "-s", required=True, help="registered system name")
     if prompt:
         parser.add_argument("--prompt", choices=PROMPTS, help="prompt variant (LLM systems)")
+        parser.add_argument(
+            "--temperature",
+            type=float,
+            help="sample at this temperature (LLM systems; default: greedy decoding)",
+        )
 
 
 def _add_run_args(parser: argparse.ArgumentParser, kind: str) -> None:

@@ -8,11 +8,10 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Sequence
-from pathlib import Path
 from typing import Any
 
 from hindimt.systems.base import register
-from hindimt.systems.hf_common import DEFAULT_MAX_NEW_TOKENS, Decoding
+from hindimt.systems.hf_common import DEFAULT_MAX_NEW_TOKENS, Decoding, resolved_revision
 
 log = logging.getLogger(__name__)
 
@@ -111,7 +110,12 @@ def load(
     """Download (first time only) and load an NLLB checkpoint."""
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-    from hindimt.systems.hf_common import pick_device, pick_dtype, seed_everything
+    from hindimt.systems.hf_common import (
+        neutral_generation_config,
+        pick_device,
+        pick_dtype,
+        seed_everything,
+    )
 
     seed_everything()
     device = pick_device(device)
@@ -121,8 +125,8 @@ def load(
     tokenizer = AutoTokenizer.from_pretrained(model_id, src_lang=SRC_LANG, revision=revision)
     model = AutoModelForSeq2SeqLM.from_pretrained(model_id, dtype=dtype, revision=revision)
     model = model.to(device).eval()
-    # The checkpoint's generation config sets max_length=200; our max_new_tokens is the limit.
-    model.generation_config.max_length = None
+    # The checkpoint sets max_length=200; Decoding.max_new_tokens is the only limit we use.
+    neutral_generation_config(model)
     return NLLBTranslator(
         name,
         model_id,
@@ -133,17 +137,6 @@ def load(
         dtype=str(dtype).removeprefix("torch."),
         revision=revision or resolved_revision(model_id),
     )
-
-
-def resolved_revision(model_id: str) -> str | None:
-    """The Hub commit of the locally cached copy of ``model_id`` (read from the cache path)."""
-    from huggingface_hub import try_to_load_from_cache
-
-    path = try_to_load_from_cache(model_id, "config.json")
-    if not isinstance(path, str):
-        return None
-    # <cache>/models--org--name/snapshots/<commit>/config.json
-    return Path(path).parent.name
 
 
 @register("nllb-600m", "Meta NLLB-200 distilled 600M: dedicated translation model")
