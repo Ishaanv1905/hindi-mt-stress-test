@@ -77,7 +77,10 @@ def pick_device(device: str | None = None) -> str:
 
 
 def pick_dtype(device: str):
-    """fp32 on CPU; bf16 on GPUs that support it, else fp16 (e.g. a Colab/Kaggle T4)."""
+    """fp32 on CPU; bf16 on GPUs that support it, else fp16.
+
+    PyTorch also counts emulated bf16 as supported, so a Colab/Kaggle T4 runs in bf16 too.
+    """
     import torch
 
     if not device.startswith("cuda"):

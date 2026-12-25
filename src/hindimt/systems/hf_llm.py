@@ -26,7 +26,7 @@ LLM_MODELS = {
     "gemma3-1b": "google/gemma-3-1b-it",
     "llama3.2-1b": "meta-llama/Llama-3.2-1B-Instruct",
 }
-# Gemma 3 overflows in float16, so on GPUs without bfloat16 (a T4) it runs in float32.
+# Gemma 3 overflows in float16, so where pick_dtype chooses float16 it runs in float32 instead.
 FP16_UNSAFE = {"google/gemma-3-1b-it"}
 # Llama 3.2's chat template otherwise writes today's date into every prompt.
 TEMPLATE_DATE = "26 Jul 2024"
@@ -44,9 +44,14 @@ def clean_output(text: str) -> str:
     """Keep only the translation from an LLM reply.
 
     Takes the first non-empty line outside code fences, then strips a leading label such as
-    "Hindi:" or "अनुवाद:", Markdown bold, and quotes around the whole line.
+    "Hindi:" or "अनुवाद:", Markdown bold, and quotes around the whole line. Lines ending in a
+    colon are skipped while more lines follow, because small models often introduce the answer
+    with a line such as "यहाँ अनुवाद है:" and put the translation on the next line.
     """
-    line = next((ln.strip() for ln in text.splitlines() if ln.strip() and not _FENCE.match(ln)), "")
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip() and not _FENCE.match(ln)]
+    while len(lines) > 1 and lines[0].rstrip("*").rstrip().endswith((":", "：")):
+        lines.pop(0)
+    line = lines[0] if lines else ""
     line = line.replace("**", "").strip("*").strip()
     line = _LABEL.sub("", line).strip()
     if len(line) >= 2 and _QUOTES.get(line[0]) == line[-1]:

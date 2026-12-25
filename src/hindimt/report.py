@@ -96,7 +96,8 @@ def generic_failures(run: dict[str, Any]) -> dict[str, int]:
 def _params(n: int | None) -> str:
     if not n:
         return "–"
-    return f"{n / 1e9:.2f}B" if n >= 1e9 else f"{n / 1e6:.0f}M"
+    # 999.9M would round to "1000M", so switch to billions from there.
+    return f"{n / 1e9:.2f}B" if n >= 999.5e6 else f"{n / 1e6:.0f}M"
 
 
 # --- markdown -------------------------------------------------------------------------------

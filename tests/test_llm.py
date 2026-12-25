@@ -26,6 +26,12 @@ from hindimt.systems.hf_llm import LLM_MODELS, TEMPLATE_DATE, clean_output
         ("“नमस्ते।”", "नमस्ते।"),
         ("\n\nनमस्ते।\n\n(Note: this is a greeting.)", "नमस्ते।"),
         ("```\nनमस्ते।\n```", "नमस्ते।"),
+        # An introduction ending in a colon, with the translation on a later line.
+        ("यहाँ अनुवाद है:\n\nनमस्ते।", "नमस्ते।"),
+        ("Sure, here is the translation:\n**नमस्ते।**", "नमस्ते।"),
+        ("**हिंदी अनुवाद:**\n```\nनमस्ते।\n```", "नमस्ते।"),
+        # A reply that is only an introduction is kept as it is (and fails the checks).
+        ("यहाँ अनुवाद है:", "यहाँ अनुवाद है:"),
         # Quotes that are part of the sentence stay.
         ('"मैं बाज़ार जा रही हूँ", मेरी माँ ने कहा।', '"मैं बाज़ार जा रही हूँ", मेरी माँ ने कहा।'),
         ("", ""),

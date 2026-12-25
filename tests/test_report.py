@@ -3,7 +3,13 @@ import json
 import pytest
 from conftest import GOOD
 
-from hindimt.report import README_END, README_START, gender_breakdown, write_report
+from hindimt.report import (
+    README_END,
+    README_START,
+    _params,
+    gender_breakdown,
+    write_report,
+)
 from hindimt.suite import build_results, load_cases, run_suite
 from hindimt.systems.echo import TableTranslator
 
@@ -84,3 +90,17 @@ def test_empty_results_dir(tmp_path):
     write_report(tmp_path)
     summary = (tmp_path / "summary.md").read_text(encoding="utf-8")
     assert "No stress-suite results yet." in summary
+
+
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (None, "–"),
+        (60_524_544, "61M"),
+        (615_073_792, "615M"),
+        (999_885_952, "1.00B"),
+        (1_543_714_304, "1.54B"),
+    ],
+)
+def test_params_formatting(n, expected):
+    assert _params(n) == expected
