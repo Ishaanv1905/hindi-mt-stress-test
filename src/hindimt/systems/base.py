@@ -23,7 +23,11 @@ from typing import Any, Protocol, runtime_checkable
 log = logging.getLogger(__name__)
 
 # Modules that register built-in systems when imported. They must stay cheap to import.
-BUILTIN_SYSTEM_MODULES = ("hindimt.systems.echo", "hindimt.systems.nllb")
+BUILTIN_SYSTEM_MODULES = (
+    "hindimt.systems.echo",
+    "hindimt.systems.nllb",
+    "hindimt.systems.hf_llm",
+)
 
 
 @runtime_checkable
